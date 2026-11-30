@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>위급 신호 몸으로 따라 하기</title>
+<title>몸이 보내는 위급 신호 알아보기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -18,7 +18,8 @@
 .sym .ct{font-size:24px}
 .alert{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--fb);color:#fff;background:#c4372a;border-radius:999px;padding:4px 12px;margin-top:14px}
 .step{margin:16px 4px 0}
-.step .cp{aspect-ratio:11/10}
+.step .cp{aspect-ratio:6/5}
+.step .cp img,.four img{object-fit:contain!important;background:#f6f3ee}
 .step .n{position:absolute;left:14px;top:16px;z-index:2;background:var(--ac);color:#fff;font:700 14px var(--fb);border-radius:999px;padding:4px 12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .dots{display:flex;justify-content:center;gap:10px;margin:14px 0 0}
 .dots i{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 14px var(--fb);color:var(--muted);font-style:normal}
@@ -29,7 +30,7 @@
 .four{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .four div{background:#fff;padding:5px 5px 8px;box-shadow:0 3px 8px rgba(60,40,20,.14);border-radius:4px;border:3px solid transparent;transition:border-color .2s}
 .four div.on{border-color:var(--ac)}
-.four img{width:100%;aspect-ratio:11/10;object-fit:cover}
+.four img{width:100%;aspect-ratio:6/5;object-fit:contain}
 .four p{margin:6px 2px 0;font:var(--hw) 16px/1.25 var(--fh)}
 .four b{color:var(--ac);font:700 12px var(--fb);display:block}
 /* 결과 */
@@ -54,14 +55,14 @@
 <script>
 const BRAND={mark:'위',html:'위급 신호 <b>따라 하기</b>'};
 // 증상 4가지와 단계 동작 문구 = 요청서 문구 그대로.
-// 사진: face·chest = 「후 4-3」 폴더, arm·leg와 단계 사진 16장(<증상>-1~4.jpg) = 11/25 요청서(tools/gen_1125.py).
+// 사진: face·chest = 「후 4-3」 폴더, arm·leg = 11/25 요청서(tools/gen_1125.py), 단계 사진 16장(<증상>-1~4.jpg) = 11/29 요청 폴더(tools/gen_1130.py).
 const S=[
   {k:'face',name:'얼굴이 비뚤어졌어요',steps:['거울을 봐요','‘이’하고 소리를 내요','소리를 내며 손가락으로 한 쪽 입술 끝을 눌러요','누른 입술 끝을 아래로 내려요']},
   {k:'arm',name:'갑자기 한쪽 팔에 힘이 없어요',steps:['두 팔을 앞으로 들어요','한 쪽 팔에 힘을 빼요','한 쪽 어깨도 힘을 빼요','힘을 뺀 팔을 아래로 내려요']},
   {k:'chest',name:'가슴이 쥐어짜듯이 아파요',steps:['한 손을 가슴에 대요','두 손으로 가슴을 꾹 눌러요','몸을 앞으로 숙여요','아픈 표정을 지어요']},
   {k:'leg',name:'갑자기 한쪽 다리에 힘이 없어요',steps:['자리에서 일어나요','한 쪽 다리에 힘을 빼요','힘을 뺀 다리의 발 끝을 바닥에 세워요','몸을 앞으로 숙여요']}
 ];
-const TITLE='위급 신호 몸으로 따라 하기';                    // 요청서 화면 문구
+const TITLE='몸이 보내는 위급 신호 알아보기';                // 11/29 제목 수정
 const SUBT='사진을 보고, 네 단계를 행동과 말로 표현해요.';    // 요청서 화면 문구
 const simg=s=>`img/${s.k}.jpg`, pimg=(s,i)=>`img/${s.k}-${i+1}.jpg`;
 const NUMS=['일','이','삼','사'];   // '1단계'를 '한 단계'로 읽지 않게
@@ -93,7 +94,7 @@ function speakSeq(list,onEach,onDone){
 function home(){
   clear();done=new Set();
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Emergency signs</span><h1 class="h1">위급 신호<br><em>몸으로 따라 하기</em></h1><p>${SUBT}</p></section>
+  <section class="hero"><span class="eb">Emergency signs</span><h1 class="h1">몸이 보내는<br><em>위급 신호 알아보기</em></h1><p>${SUBT}</p></section>
   <div class="sgrid">${S.map((s,i)=>`<div class="photo ${i%2?'tilt-r':'tilt-l'}">${i<2?'<i class="tp"></i>':''}<span class="cp"><img src="${simg(s)}" alt=""></span><span class="ct">${s.name}</span></div>`).join('')}</div>
   <div class="acts"><button class="btn pri" data-act="start">시작하기</button><button class="btn sec" data-say="${TITLE}. ${SUBT}">🔊 듣기</button></div>${DK.DKU}`,{start:()=>sym(0)});
 }

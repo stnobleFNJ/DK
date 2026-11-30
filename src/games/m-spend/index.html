@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>나의 소비 습관 알아보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common/paper.css">
+<style>
+/* 쓸 수 있는 돈 */
+.money{position:sticky;top:0;z-index:5;margin:12px -4px 0;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 10px rgba(60,40,20,.12)}
+.money .st{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.money small{display:block;font:700 11px var(--fb);color:var(--muted)}
+.money strong{font:800 17px var(--fb);color:var(--ink)}
+.money .left strong{color:var(--ok)}
+.money .left.low strong{color:var(--no)}
+.track{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:8px}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:var(--ok);transition:width .3s,background .3s}
+.money .use{display:flex;justify-content:space-between;margin-top:6px;font:700 12px var(--fb);color:var(--muted)}
+/* 상품 */
+.goods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 2px 0}
+.gd{position:relative;display:flex;flex-direction:column;background:#fff;border:2.5px solid transparent;border-radius:12px;padding:8px;box-shadow:0 4px 10px rgba(60,40,20,.14)}
+.gd.in{border-color:var(--ok)}
+.gd img{width:100%;aspect-ratio:1;object-fit:contain}
+.gd b{font:700 15px/1.3 var(--fb);margin-top:4px}
+.gd .pr{font:800 17px var(--fb);color:var(--ac);margin:2px 0 6px}
+.gd .row{display:flex;align-items:center;gap:6px;margin-top:auto}
+.qty{display:flex;align-items:center;gap:6px;font:800 16px var(--fb)}
+.qty button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:#fff;font:800 18px var(--fb);line-height:1}
+.qty button:disabled{opacity:.35}
+.gd .add{flex:1;height:36px;text-align:center;border-radius:99px;background:var(--ac);color:#fff;font:800 15px var(--fb)}
+.gd .cnt{position:absolute;right:8px;top:8px;min-width:28px;height:28px;padding:0 6px;border-radius:99px;background:var(--ok);color:#fff;display:grid;place-items:center;font:800 14px var(--fb)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:20;max-width:90%;background:rgba(40,30,20,.92);color:#fff;padding:12px 18px;border-radius:14px;font:700 15px var(--fb);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+.toast.good{background:rgba(63,110,40,.95)}
+/* 장바구니 · 영수증 */
+.cart,.rc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 2px 0;box-shadow:0 3px 8px rgba(60,40,20,.1)}
+.cl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cl img{width:44px;height:44px;object-fit:contain}
+.cl span{flex:1;font:700 15px var(--fb)}
+.cl b{font:800 15px var(--fb)}
+.sum{display:flex;justify-content:space-between;padding-top:10px;font:800 17px var(--fb)}
+.empty{text-align:center;color:var(--muted);padding:20px 0}
+.rc{font-family:var(--fm);background:#fffdf7;border-style:dashed}
+.rc h3{margin:0;text-align:center;font:800 18px var(--fb)}
+.rc .dt{text-align:center;font-size:12px;color:var(--muted);margin:2px 0 8px}
+.rc .r{display:flex;justify-content:space-between;font:700 14px var(--fb);padding:4px 0;border-bottom:1px dotted #ddd}
+.rc .r.tot{border:0;border-top:2px solid var(--ink);margin-top:6px;padding-top:8px;font-size:16px}
+/* 분류하기 */
+.items{display:grid;gap:8px;margin:14px 2px 0}
+.it{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;background:#fff;border:2px solid var(--line);border-radius:12px;text-align:left}
+.it img{width:52px;height:52px;object-fit:contain}
+.it span{flex:1;font:700 16px var(--fb)}
+.it span small{display:block;font:500 13px var(--fb);color:var(--muted)}
+.it em{font-style:normal;font:700 13px var(--fb);color:var(--ac);white-space:nowrap}
+.it.done{border-color:var(--ok);background:#f3f8ec}
+.it.done em{color:var(--ok)}
+.it.now{border-color:var(--ac);box-shadow:0 0 0 3px rgba(185,84,60,.2)}
+.ask{margin:14px 2px 0;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.ask .aq{display:flex;align-items:center;gap:10px;font:var(--hw) 22px var(--fh)}
+.ask .aq img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px}
+.cats{display:grid;gap:8px;margin-top:10px}
+.cat{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;background:#fff;border:2.5px solid var(--line);border-radius:12px;text-align:left}
+.cat .ic{font-size:28px}
+.cat b{display:block;font:800 16px var(--fb)}
+.cat small{display:block;font:500 13px var(--fb);color:var(--muted)}
+.cat.wrong{border-color:var(--no);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.prog{margin:12px 2px 0;font:700 14px var(--fb);color:var(--muted)}
+/* 결과 */
+.tot2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 2px 0}
+.tot2 div{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 3px 8px rgba(60,40,20,.1)}
+.tot2 small{display:block;font:700 12px var(--fb);color:var(--muted)}
+.tot2 strong{font:800 20px var(--fb)}
+.tot2 .lf strong{color:var(--ok)}
+.res{position:relative;background:var(--paper);border:1px solid var(--line);box-shadow:3px 3px 0 var(--line);padding:16px 12px 12px;margin:16px 2px 0}
+.res h3{margin:0 0 6px;font:var(--hw) 22px var(--fh)}
+.cr{display:grid;grid-template-columns:30px 76px 1fr 34px 74px;align-items:center;gap:6px;padding:8px 0;border-bottom:1px dashed var(--line);font:700 14px var(--fb)}
+.cr:last-child{border:0}
+.cr .ic{font-size:22px;text-align:center}
+.cr .bar{height:14px;border-radius:99px;background:var(--soft);overflow:hidden}
+.cr .bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .8s ease}
+.cr .ct{text-align:center;color:var(--muted)}
+.cr .am{text-align:right}
+.cr.zero{color:#b5ab9d}
+.top1{display:flex;align-items:center;gap:12px;margin:14px 2px 0;padding:12px 14px;background:#fff7e3;border:2px solid var(--tape);border-radius:14px}
+.top1 .ic{font-size:40px}
+.top1 p{margin:0;font:700 15px/1.5 var(--fb)}
+.top1 small{display:block;font:800 12px var(--fb);color:#a8781c}
+.msgs{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.msgs li{font:700 15px/1.45 var(--fb)}
+.msgs li.mt{color:var(--muted);font-weight:500;font-size:13px}
+</style>
+</head>
+<body>
+<div class="stage"><main class="app" id="app"></main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>쓸 수 있는 돈 50,000원을 확인해요.</li><li>사고 싶은 물건을 [담기]로 장바구니에 담아요. 돈이 부족하면 담기지 않아요.</li><li>영수증을 보고, 산 물건이 어떤 소비인지 골라요.</li><li>어디에 돈을 많이 썼는지 결과를 살펴봐요.</li></ol><p>정답은 없어요. 내가 사고 싶은 물건을 골라요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
+<script src="../common/game.js"></script>
+<script>
+const BRAND={mark:'🛒',html:'나의 <b>소비 습관</b>'};
+const STEPS=['물건 고르기','영수증 분류','결과 확인'];
+// 화면 문구 = 「중6-2_개발요청(1129).hwp」. 물건·가격·소비 항목·설명 = 참고 웹앱(dreamy-duckanoo-0518cf.netlify.app) 그대로.
+// 물건 그림 = 요청 폴더 「중6-2_신규_게임 그림」(tools/gen_1130.py → img/p01~p10.jpg). 소비 항목 아이콘은 그림이 없어 웹앱처럼 이모지.
+const BUDGET=50000;
+const CATS=[
+  {id:'food', name:'식비·외식',icon:'🍲',desc:'음식이나 음료를 살 때 쓰는 돈',color:'#e8708a'},
+  {id:'shop', name:'쇼핑',     icon:'👕',desc:'옷이나 물건을 살 때 쓰는 돈',color:'#a06ad6'},
+  {id:'trans',name:'교통',     icon:'🚌',desc:'이동할 때 쓰는 돈',color:'#5aa9ec'},
+  {id:'life', name:'생활용품', icon:'🧴',desc:'생활에 필요한 물건을 살 때 쓰는 돈',color:'#4cbf86'},
+  {id:'fun',  name:'여가·취미',icon:'🎬',desc:'즐기거나 쉴 때 쓰는 돈',color:'#f2a33a'}
+];
+const PRODUCTS=[
+  {id:1, name:'김치찌개(1인분)',   short:'김치찌개', price:9000, cat:'food'},
+  {id:2, name:'아이스커피',        short:'아이스커피',price:3000, cat:'food'},
+  {id:3, name:'티셔츠',            short:'티셔츠',  price:20000,cat:'shop'},
+  {id:4, name:'바지',              short:'바지',    price:32000,cat:'shop'},
+  {id:5, name:'버스 충전(교통카드)',short:'버스 충전',price:10000,cat:'trans'},
+  {id:6, name:'택시(기본요금)',    short:'택시',    price:8000, cat:'trans'},
+  {id:7, name:'세제(세탁세제)',    short:'세제',    price:8000, cat:'life'},
+  {id:8, name:'휴지(4롤)',         short:'휴지',    price:5000, cat:'life'},
+  {id:9, name:'영화표',            short:'영화표',  price:15000,cat:'fun'},
+  {id:10,name:'게임 결제(이용권)', short:'게임 결제',price:10000,cat:'fun'}
+].map(p=>({...p,img:`img/p${DK.pad(p.id)}.jpg`}));
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const catOf=id=>CATS.find(c=>c.id===id);
+const prod=id=>PRODUCTS.find(p=>p.id===id);
+
+const root=document.getElementById('app');
+let cart={},answers={},current=null,bought=null,timers=[];
+const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const used=()=>Object.entries(cart).reduce((s,[id,q])=>s+prod(+id).price*q,0);
+const count=()=>Object.values(cart).reduce((s,q)=>s+q,0);
+const lines=()=>PRODUCTS.filter(p=>cart[p.id]>0);
+function toast(msg,good){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show'+(good?' good':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',2000)}
+
+function home(){
+  clear();cart={};answers={};
+  const intro='나의 소비 습관 알아보기. 쓸 수 있는 돈으로 사고 싶은 물건을 고르고, 어디에 돈을 썼는지 살펴봐요.';
+  DK.mount(root,`${DK.hbar(BRAND)}
+  <section class="hero"><span class="eb">My spending</span><h1 class="h1">나의<br><em>소비 습관 알아보기</em></h1><p>쓸 수 있는 돈 50,000원으로 사고 싶은 물건을 골라요. 영수증을 보고 어디에 돈을 썼는지 살펴봐요.</p></section>
+  ${DK.steps(STEPS,0)}
+  <div class="goods" aria-hidden="true" style="grid-template-columns:repeat(5,1fr);gap:6px">${PRODUCTS.map(p=>`<div class="gd" style="padding:4px"><img src="${p.img}" alt=""></div>`).join('')}</div>
+  <div class="acts"><button class="btn pri" data-act="start">🛒 쇼핑 시작하기</button><button class="btn sec" data-say="${intro}">🔊 듣기</button></div>${DK.DKU}`,{start:shop});
+}
+
+// 1화면: 물건 고르기
+function shop(){
+  clear();
+  const say='가격을 보고 사고 싶은 물건을 골라 보세요. 쓸 수 있는 돈을 확인하고 장바구니에 담아 보세요.';
+  DK.mount(root,`${DK.hbar(BRAND,true)}
+  ${DK.steps(STEPS,0)}
+  <div style="display:flex;gap:10px;align-items:flex-start"><p class="q" style="flex:1">가격을 보고 사고 싶은 물건을 골라 보세요.</p><button class="spk" data-say="${say}" aria-label="듣기" style="margin-top:20px">${DK.SPK}</button></div>
+  <p class="qs">쓸 수 있는 돈을 확인하고 장바구니에 담아 보세요.</p>
+  <div class="money" id="money"></div>
+  <div class="goods" id="goods"></div>
+  <div class="acts"><button class="btn pri" data-act="cart" id="cb"></button></div>${DK.DKU}`,{home,cart:cartView});
+  paint();
+  DK.speak(say);
+}
+function money(){
+  const u=used(),pct=Math.round(u/BUDGET*100),left=BUDGET-u;
+  return `<div class="st"><div><small>👛 쓸 수 있는 돈</small><strong>${won(BUDGET)}</strong></div><div><small>🛒 장바구니</small><strong>${count()}개</strong></div><div class="left${left<5000?' low':''}"><small>💰 남은 돈</small><strong>${won(left)}</strong></div></div>
+  <div class="track"><i style="width:${pct}%;background:${pct>=90?'var(--no)':pct>=70?'#e0932c':'var(--ok)'}"></i></div><div class="use"><span>사용한 돈 ${won(u)}</span><span>${pct}% 사용</span></div>`;
+}
+function paint(){
+  root.querySelector('#money').innerHTML=money();
+  root.querySelector('#goods').innerHTML=PRODUCTS.map(p=>{const q=cart[p.id]||0;return `<div class="gd${q?' in':''}">${q?`<span class="cnt">${q}</span>`:''}<img src="${p.img}" alt=""><b>${p.name}</b><span class="pr">${won(p.price)}</span>
+    <div class="row">${q?`<span class="qty"><button data-d="-1" data-id="${p.id}" aria-label="${p.short} 빼기">−</button>${q}<button data-d="1" data-id="${p.id}" aria-label="${p.short} 하나 더">+</button></span>`:`<button class="add" data-d="1" data-id="${p.id}">담기</button>`}</div></div>`}).join('');
+  root.querySelectorAll('#goods [data-d]').forEach(b=>b.onclick=()=>change(+b.dataset.id,+b.dataset.d));
+  root.querySelector('#cb').textContent=`🛒 장바구니 보기 (${count()}개)`;
+}
+function change(id,d){
+  const p=prod(id),q=cart[id]||0;
+  if(d>0&&used()+p.price>BUDGET){toast('돈이 부족해요. 다른 물건을 골라 보세요.');DK.speak('돈이 부족해요. 다른 물건을 골라 보세요.');return}
+  cart[id]=Math.max(0,q+d);if(!cart[id])delete cart[id];
+  if(d>0){toast(`${p.short} 담았어요! 남은 돈 ${won(BUDGET-used())}`,true);DK.speak(`${p.short} 담았어요.`)}
+  paint();
+}
+function cartView(){
+  clear();
+  const ls=lines();
+  DK.mount(root,`${DK.hbar(BRAND,true)}
+  ${DK.steps(STEPS,0)}
+  <p class="q">🛒 장바구니</p><p class="qs">담은 물건을 확인하고 계산해요.</p>
+  <div class="cart">${ls.length?ls.map(p=>`<div class="cl"><img src="${p.img}" alt=""><span>${p.name} × ${cart[p.id]}</span><b>${won(p.price*cart[p.id])}</b></div>`).join('')+`<div class="sum"><span>합계</span><span>${won(used())}</span></div><div style="text-align:right;color:var(--ok);font:700 14px var(--fb);margin-top:4px">남은 돈 ${won(BUDGET-used())}</div>`
+    :'<p class="empty">아직 담은 물건이 없어요.<br>사고 싶은 물건을 담아 보세요.</p>'}</div>
+  <div class="acts two"><button class="btn sec" data-act="back">‹ 더 고르기</button><button class="btn pri" data-act="pay" ${ls.length?'':'disabled'}>계산하기 ›</button></div>${DK.DKU}`,{
+    home,back:shop,pay:()=>{answers={};bought=new Date();sort()}
+  });
+  DK.speak(ls.length?`장바구니에 ${count()}개를 담았어요. 합계 ${won(used())}이에요.`:'아직 담은 물건이 없어요.');
+}
+
+function receipt(){
+  const d=bought||new Date(),wd='일월화수목금토'[d.getDay()];
+  return `<div class="rc"><h3>🏪 구매 영수증</h3><p class="dt">${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${wd})</p>
+  ${lines().map(p=>`<div class="r"><span>${p.short}${cart[p.id]>1?' ×'+cart[p.id]:''}</span><span>${won(p.price*cart[p.id])}</span></div>`).join('')}
+  <div class="r tot"><span>합계</span><span>${won(used())}</span></div></div>`;
+}
+
+// 2화면: 영수증 보고 분류하기
+function sort(){
+  clear();
+  const ls=lines(),done=Object.keys(answers).length,all=done===ls.length;
+  const say='영수증을 보고 산 물건을 분류해 보세요. 영수증에 적힌 물건을 보고 알맞은 항목을 선택해 보세요.';
+  if(!current||answers[current.id])current=ls.find(p=>!answers[p.id])||null;
+  const c=current;
+  DK.mount(root,`${DK.hbar(BRAND,true)}
+  ${DK.steps(STEPS,1)}
+  <div style="display:flex;gap:10px;align-items:flex-start"><p class="q" style="flex:1">영수증을 보고 산 물건을 분류해 보세요.</p><button class="spk" data-say="${say}" aria-label="듣기" style="margin-top:20px">${DK.SPK}</button></div>
+  <p class="qs">영수증에 적힌 물건을 보고 알맞은 항목을 선택해 보세요.</p>
+  ${receipt()}
+  ${c?`<div class="ask"><p class="aq"><img src="${c.img}" alt="">${DK.esc(c.short)}${DK.eun(c.short)} 어떤 소비일까요?</p>
+    <div class="cats">${CATS.map(k=>`<button class="cat" data-act="cat" data-c="${k.id}"><span class="ic">${k.icon}</span><span><b>${k.name}</b><small>${k.desc}</small></span></button>`).join('')}</div></div>`:''}
+  <p class="prog">🛍️ 내가 산 물건 · 분류한 물건 ${done} / ${ls.length}개</p>
+  <div class="items">${ls.map(p=>`<button class="it${answers[p.id]?' done':''}${c&&c.id===p.id?' now':''}" data-act="it" data-id="${p.id}"><img src="${p.img}" alt=""><span>${p.short}${cart[p.id]>1?' ×'+cart[p.id]:''}<small>${won(p.price*cart[p.id])}</small></span><em>${answers[p.id]?'✔ '+catOf(answers[p.id]).name:'항목 고르기 ›'}</em></button>`).join('')}</div>
+  <div class="acts"><button class="btn pri" data-act="res" ${all?'':'disabled'}>결과 보러 가기 ›</button></div>${DK.DKU}`,{
+    home,res:()=>all&&result(),
+    it:b=>{const p=prod(+b.dataset.id);if(answers[p.id])return;current=p;sort();root.querySelector('.ask').scrollIntoView({behavior:'smooth',block:'center'})},
+    cat:b=>{
+      const k=b.dataset.c;
+      if(k===c.cat){answers[c.id]=k;const t=`맞아요! ${c.short}${DK.eun(c.short)} ${catOf(k).name}${DK.ieyo(catOf(k).name)}.`;toast(t,true);DK.speak(t);current=null;
+        later(()=>{sort();if(Object.keys(answers).length===ls.length){toast('모두 분류했어요! 결과를 확인해 보세요.',true);DK.speak('모두 분류했어요! 결과를 확인해 보세요.')}},700)}
+      else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');toast('다시 한번 생각해 보세요.');DK.speak('다시 한번 생각해 보세요.')}
+    }
+  });
+  if(c)later(()=>DK.speak(`${c.short}${DK.eun(c.short)} 어떤 소비일까요?`),done?200:3500);
+  if(!done)DK.speak(say);
+}
+
+// 3화면: 결과
+function result(){
+  clear();
+  const total=used(),left=BUDGET-total;
+  const st=CATS.map(c=>{const ps=lines().filter(p=>p.cat===c.id);return {...c,cnt:ps.reduce((s,p)=>s+cart[p.id],0),amt:ps.reduce((s,p)=>s+p.price*cart[p.id],0)}});
+  const max=Math.max(...st.map(s=>s.amt)),tops=st.filter(s=>s.amt===max);
+  const usedC=st.filter(s=>s.amt),zero=st.filter(s=>!s.amt);
+  const msgs=usedC.map(s=>`${s.name}에 ${won(s.amt)}을 썼어요.`);
+  DK.mount(root,`${DK.hbar(BRAND,true)}
+  ${DK.steps(STEPS,2)}
+  <p class="q">내가 고른 물건을 확인해 보세요.</p><p class="qs">어떤 곳에 돈을 많이 썼는지 살펴보세요.</p>
+  <div class="tot2"><div><small>👛 전체 사용 금액</small><strong>${won(total)}</strong></div><div class="lf"><small>💰 남은 돈</small><strong>${won(left)}</strong></div></div>
+  <div class="top1"><span class="ic">${tops.map(t=>t.icon).join('')}</span><p><small>👑 내가 가장 많이 쓴 곳</small><b>${tops.map(t=>t.name).join(', ')}</b>에 <b>${won(max)}</b>(${Math.round(max/total*100)}%)을 썼어요.</p></div>
+  <div class="res"><h3>📊 소비 항목별 결과</h3>${st.map(s=>{const pct=total?Math.round(s.amt/total*100):0;return `<div class="cr${s.amt?'':' zero'}"><span class="ic">${s.icon}</span><span>${s.name}</span><span class="bar"><i data-w="${pct}" style="background:${s.color}"></i></span><span class="ct">${s.cnt}개</span><span class="am">${won(s.amt)}</span></div>`}).join('')}</div>
+  <div class="res"><h3>💬 이렇게 썼어요</h3><ul class="msgs">${usedC.map(s=>`<li>${s.icon} <b>${s.name}</b>에 <b>${won(s.amt)}</b>을 썼어요.</li>`).join('')}<li>💰 ${left?`<b>${won(left)}</b>이 남았어요.`:'쓸 수 있는 돈을 모두 썼어요.'}</li>${zero.length?`<li class="mt">· 쓰지 않은 항목: ${zero.map(s=>s.name).join(', ')}</li>`:''}</ul></div>
+  <details class="res"><summary style="font:var(--hw) 20px var(--fh);cursor:pointer">🧾 영수증 보기</summary>${receipt()}</details>
+  <div class="acts"><button class="btn pri" data-act="again">🛒 다시 쇼핑하기</button></div>${DK.DKU}`,{
+    home,again:()=>{cart={};answers={};current=null;shop()}
+  });
+  requestAnimationFrame(()=>setTimeout(()=>root.querySelectorAll('.cr .bar i').forEach(i=>i.style.width=i.dataset.w+'%'),60));
+  DK.done({total,left,cats:Object.fromEntries(st.map(s=>[s.name,s.amt]))});
+  DK.speak(`내가 고른 물건을 확인해 보세요. ${msgs.join(' ')} ${left?won(left)+'이 남았어요.':''}`);
+}
+
+home();
+</script>
+</body>
+</html>

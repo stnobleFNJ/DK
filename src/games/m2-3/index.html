@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>약을 먹었는데 몸이 이상해요</title>
+<title>약 먹고 나타날 수 있는 이상 증상 알아보기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -83,7 +83,7 @@ function home(){
   clear();
   const say='약을 먹었는데 몸이 이상해요. 약을 먹은 다음 생길 수 있는 증상 8가지를 알아보고, 내가 겪어 본 증상을 골라 보세요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">After taking medicine</span><h1 class="h1">약을 먹었는데<br><em>몸이 이상해요</em></h1><p>약을 먹은 다음 생길 수 있는 증상 8가지를 알아보고, 내가 겪어 본 증상을 골라 보세요.</p></section>
+  <section class="hero"><span class="eb">After taking medicine</span><h1 class="h1">약 먹고 나타날 수 있는<br><em>이상 증상 알아보기</em></h1><p>약을 먹은 다음 생길 수 있는 증상 8가지를 알아보고, 내가 겪어 본 증상을 골라 보세요.</p></section>
   <div class="photo tilt-l"><i class="tp"></i><span class="cp"><img src="${CARDS[0].img}" alt="어지러워하는 사람" style="object-position:50% 30%"></span><span class="ct">약을 먹은 다음 이런 적 있나요?<small>8가지 증상 · 겪어 본 증상에 ✓ 표시</small></span></div>
   <div class="acts"><button class="btn pri" data-act="start">하나씩 보기</button><button class="btn line" data-act="sheet">한 장에 모아 보기</button><button class="btn sec" data-say="${say}">🔊 듣기</button></div>${DK.DKU}`,{
     start:()=>card(0),sheet

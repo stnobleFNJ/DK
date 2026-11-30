@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>약을 언제 먹나요?</title>
+<title>약 먹을 시간 알아보기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -115,7 +115,7 @@ function home(){
   clear();
   const say='약을 언제 먹나요? 약봉투의 안내를 보고, 약 먹을 시간을 시계에서 골라 보세요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">When do I take it?</span><h1 class="h1">약을<br><em>언제 먹나요?</em></h1><p>약봉투의 안내를 보고, 약 먹을 시간을 시계에서 골라 보세요.</p></section>
+  <section class="hero"><span class="eb">When do I take it?</span><h1 class="h1">약 먹을 시간<br><em>알아보기</em></h1><p>약봉투의 안내를 보고, 약 먹을 시간을 시계에서 골라 보세요.</p></section>
   <div class="hero-clocks" aria-hidden="true">${analog([8,0])}<span style="font-size:46px">💊</span></div>
   <div class="note"><i class="tp"></i><h3>약봉투 안내 말</h3>
     <ul class="words">${Object.entries(WORDS).map(([w,v])=>`<li style="--c:${v.c}"><b>${w}</b><span>${v.mean}</span></li>`).join('')}</ul>

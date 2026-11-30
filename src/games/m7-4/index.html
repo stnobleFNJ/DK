@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>이건 학대일까요?</title>
+<title>학대 상황 찾기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -53,7 +53,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>그림과 상황을 잘 봐요.</li><li>학대라고 생각하면 <b>O</b>, 아니라고 생각하면 <b>X</b>를 눌러요.</li><li>12문제를 다 풀면 맞힌 개수와 헷갈린 학대 유형을 알려 줘요.</li><li>틀린 문제만 다시 풀 수 있어요.</li></ol><p>불편한 일이 있으면 믿을 수 있는 사람에게 꼭 이야기해요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'O',html:'이건 <b>학대일까요?</b>'};
+const BRAND={mark:'O',html:'학대 상황 <b>찾기</b>'};
 // 문항·정답·유형·설명은 프로토타입(중7-4 학대알아차리기 게임 12문항) 그대로. 바꾸지 않는다.
 // 그림 q01~q12는 원본 '중7-4 활용 그림'의 같은 번호 그림(tools/gen_m7_4.py). abuse:true = O(학대), false = X(학대 아님).
 const ALL=[
@@ -95,7 +95,7 @@ function home(){
   clear();
   const say='이건 학대일까요? 12가지 상황을 보고 알맞은 답을 골라보세요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Is this abuse?</span><h1 class="h1">이건<br><em>학대일까요?</em></h1><p>12가지 상황을 보고 알맞은 답을 골라보세요</p></section>
+  <section class="hero"><span class="eb">Is this abuse?</span><h1 class="h1">학대 상황<br><em>찾기</em></h1><p>12가지 상황을 보고 알맞은 답을 골라보세요</p></section>
   <div class="note"><i class="tp"></i>
     <p style="margin:0"><b>정서적 · 경제적 · 성적</b> 상황이 섞여서 나와요.<br>각 상황을 읽고 <b>학대예요(O) / 아니에요(X)</b> 중에서 골라보세요.</p>
     <p style="margin:10px 0 0">마지막에 내가 <b>가장 많이 틀린 유형</b>을 알려주고,<br>틀린 문제만 다시 풀어볼 수 있어요.</p>

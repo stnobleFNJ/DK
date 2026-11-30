@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>우리집 위험 요소 찾기</title>
+<title>우리 집 위험 요소 찾기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>거실, 주방, 화장실, 현관 중 한 곳을 골라요.</li><li>그림 속 위험한 곳을 찾아 눌러요.</li><li>누르면 안전해진 모습 스티커가 붙어요.</li><li>네 곳을 모두 찾으면 우리집 안전관리사가 돼요!</li></ol><p>잘 모르겠으면 ‘힌트’를 눌러 보세요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'안',html:'우리집 <b>안전 찾기</b>'};
+const BRAND={mark:'안',html:'우리 집 <b>안전 찾기</b>'};
 // 방·위험 요소·위험 문구(label)는 프로토타입(중7-1 방선택형) 그대로.
 // 좌표(x,y: 그림 폭·높이 %)는 실제 그림을 보고 위험 요소 한가운데로 다시 맞췄다. r = 누르는 범위 지름(그림 폭 %).
 // 안전 문구(safe)와 스티커(img/safe-*.png)는 원본에 없어 임시로 만들었다(tools/gen_m7_1.py).
@@ -100,7 +100,7 @@ function home(){
   const say='우리집 위험 요소를 찾아보세요! 살펴볼 곳을 골라요.';
   const n=ROOMS.filter(isDone).length;
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Home safety check</span><h1 class="h1">우리집 위험 요소를<br><em>찾아보세요</em></h1><p>그림 속 위험한 곳을 찾아 누르면 안전하게 바뀌어요. 살펴볼 곳을 골라요.</p></section>
+  <section class="hero"><span class="eb">Home safety check</span><h1 class="h1">우리 집 위험 요소를<br><em>찾아보세요</em></h1><p>그림 속 위험한 곳을 찾아 누르면 안전하게 바뀌어요. 살펴볼 곳을 골라요.</p></section>
   ${DK.seg(ROOMS.length,n)}
   <div class="rooms">${ROOMS.map(r=>{const d=isDone(r);return `<button class="pick photo${d?' done':''}" data-act="room" data-k="${r.key}" aria-label="${r.name}${d?', 다 찾았어요':''}"><i class="tp"></i>${d?'<i class="badge" aria-hidden="true">✓</i>':''}<span class="cp"><img src="${r.img}" alt=""></span><span class="ct"><span>${r.name}</span><i class="st">${d?'다 찾음':found[r.key].size+' / '+r.hz.length}</i></span></button>`}).join('')}</div>
   <div class="acts">${allDone()?'<button class="btn pri" data-act="fin">결과 보기 ›</button>':''}<button class="btn sec" data-say="${say}">🔊 듣기</button></div>${DK.DKU}`,{

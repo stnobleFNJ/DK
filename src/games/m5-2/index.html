@@ -65,11 +65,33 @@
 .plist p{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .plist p span{color:var(--ok);font-weight:700}
 .plist .rk{margin-left:auto;flex:none;font:var(--hw) 18px var(--fh);color:var(--ac);white-space:nowrap}
+/* 다양한 상황 한눈에 보기 */
+.alls{display:grid;gap:8px;margin:14px 0 0}
+.al{background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.al summary{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;list-style:none}
+.al summary::-webkit-details-marker{display:none}
+.al summary .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 13px var(--fb)}
+.al summary img{flex:none;width:54px;height:40px;object-fit:cover;border-radius:6px}
+.al summary b{flex:1;font:700 15px/1.35 var(--fb)}
+.al summary::after{content:'›';font-size:22px;color:var(--muted);transition:transform .2s}
+.al[open] summary::after{transform:rotate(90deg)}
+.al .ab{padding:4px 10px 12px;border-top:1px dashed var(--line)}
+.al .sc{width:100%;max-height:220px;object-fit:contain;margin:8px 0 0;border-radius:6px}
+.al .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}
+.al .two>div{position:relative;border:2.5px solid var(--line);border-radius:10px;padding:6px;text-align:center}
+.al .two>div.ok{border-color:var(--ok);background:#f3f8ec}
+.al .two img{width:100%;height:150px;object-fit:contain;background:var(--soft);border-radius:6px}
+.al .two p{margin:6px 0 0;font:700 14px/1.35 var(--fb)}
+.al .two em{display:block;margin-top:4px;font:700 12px var(--fb);color:var(--ok);font-style:normal}
+.al .two .mk{position:absolute;left:4px;top:4px;z-index:1;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font:900 17px var(--fb);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.al .two .ok .mk{color:var(--ok)}.al .two .no .mk{color:var(--no)}
+.al .why{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.tmp{font:700 14px var(--fb);color:var(--ac)}
 </style>
 </head>
 <body>
 <div class="stage"><main class="app" id="app"></main></div>
-<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>몇 팀이 함께 할지 골라요. (2~4팀)</li><li>내 팀 차례에 주사위를 굴려요. (1~4)</li><li>나온 숫자만큼 말이 앞으로 가요.</li><li>멈춘 칸의 상황을 보고, 내 권리를 표현하는 말을 골라요.</li><li>○ 내 권리를 표현해요 · △ 표현하지 못하고 참아요. 고른 것이 칸에 ○·△로 표시돼요. 다시 기회는 없어요.</li></ol><p>도착 칸에 가장 먼저 도착한 팀이 승리해요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
+<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>몇 명이 함께 할지 골라요. (1~4명)</li><li>내 차례에 주사위를 굴려요. (1~4)</li><li>나온 숫자만큼 말이 앞으로 가요.</li><li>멈춘 칸의 상황을 보고, 내 권리를 표현하는 말을 골라요.</li><li>고른 말을 지원인력에게 말하듯 소리 내어 말해요.</li><li>○ 내 권리를 표현해요 · △ 표현하지 못하고 참아요. 고른 것이 칸에 ○·△로 표시돼요. △가 나오면 ○의 말로 다시 말해 봐요.</li><li>도착 칸에 가장 먼저 도착한 사람이 승리해요. (혼자 할 때는 도착하면 끝나요.)</li></ol><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
 /* ── 게임 내용: 중5-2 나의권리말판게임.html 그대로 ── */
@@ -82,6 +104,10 @@ const G={
   scene:'권리 침해 상황',
   ask:'내 권리를 어떻게 표현할까요?',
   quote:true, // 보기 문구를 말풍선(“ ”)으로 보여 줄지
+  // 11/29 수정 요청: 1~4명(혼자서도), 결과 화면의 「다양한 상황 한눈에 보기」
+  win:true,
+  say:'고른 말을 지원인력에게 말하듯 소리 내어 말해 봐요.',
+  okLabel:'○ 권리를 표현하는 말',
   done:'불편할 때는 참지 말고, 내 권리를 차분하게 말해 보세요.'
 };
 // 칸 2~12 미션 = 「말판 내용 참고.hwp」(11/14, 나관엽) 그대로. [말, 설명]
@@ -125,12 +151,14 @@ const T={
 const LAST=13,DIE=4; // 1 출발 · 2~12 미션 · 13 도착, 주사위 1~4 (프로토타입과 같음)
 
 /* ── 아래는 중5-1·중5-2 공통 (전5-2 주사위 보드판에서 가져옴) ── */
-// 임시: 팀 이름은 말 색(paper.css .t1~.t4)에 맞춰 지음 — 프로토타입은 파랑·분홍·초록·보라 팀
-const TEAM=['빨강 팀','파랑 팀','초록 팀','노랑 팀'];
+// 11/29: 팀 → 사람(명). 말 색은 paper.css .t1~.t4. 혼자 할 때는 '나'
+const TEAM=['1번 사람','2번 사람','3번 사람','4번 사람'];
+const READ=['일번 사람','이번 사람','삼번 사람','사번 사람'];   // '1번'을 '한번'으로 읽지 않게
+const who=i=>n===1?'나':TEAM[i],whoSay=i=>n===1?'나':READ[i];
 const TC=['#b9543c','#3f6fa8','#4f7a3a','#c98a1c'];
 const MIS=Object.keys(T).map(Number);
 const root=document.getElementById('app');
-let n=2,P=[],cur=0,timers=[];
+let n=1,P=[],cur=0,timers=[];
 const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -158,21 +186,21 @@ function home(){
   DK.mount(root,`${DK.hbar(G.brand)}
   <section class="hero"><span class="eb">${G.eb}</span><h1 class="h1">${G.h1}</h1><p>${G.intro}</p></section>
   ${board()}
-  <p class="pc">출발에서 도착까지 · 가장 먼저 도착한 팀이 승리해요</p>
+  <p class="pc">출발에서 도착까지 · 혼자서도, 4명까지 함께 할 수 있어요</p>
   <div class="acts"><button class="btn pri" data-act="start">🎲 시작하기</button></div>${DK.DKU}`,{start:people});
   DK.speak(G.title+'. '+G.intro);
 }
 
 function people(){
   clear();
-  const list=()=>Array.from({length:n},(_,i)=>`<li>${tok(i)}${TEAM[i]}</li>`).join('');
+  const list=()=>Array.from({length:n},(_,i)=>`<li>${tok(i)}${who(i)}</li>`).join('');
   DK.mount(root,`${DK.hbar(G.brand,true)}
-  <p class="q">몇 팀이 함께 할까요?</p><p class="qs">2팀에서 4팀까지 함께 할 수 있어요.</p>
-  <div class="people" style="grid-template-columns:repeat(3,1fr)">${[2,3,4].map(k=>`<button class="${k===n?'on':''}" data-act="n" data-v="${k}" aria-label="${k}팀">${k}팀</button>`).join('')}</div>
+  <p class="q">몇 명이 함께 할까요?</p><p class="qs">혼자서도 할 수 있어요. 4명까지 함께 할 수 있어요.</p>
+  <div class="people" style="grid-template-columns:repeat(4,1fr)">${[1,2,3,4].map(k=>`<button class="${k===n?'on':''}" data-act="n" data-v="${k}" aria-label="${k}명">${k}명</button>`).join('')}</div>
   <ul class="teams" id="tl">${list()}</ul>
   <div class="acts"><button class="btn pri" data-act="go">게임 시작</button></div>${DK.DKU}`,{
     home,go:newGame,
-    n:b=>{n=+b.dataset.v;root.querySelectorAll('[data-act=n]').forEach(x=>x.classList.toggle('on',x===b));root.querySelector('#tl').innerHTML=list();DK.speak(n+'팀')}
+    n:b=>{n=+b.dataset.v;root.querySelectorAll('[data-act=n]').forEach(x=>x.classList.toggle('on',x===b));root.querySelector('#tl').innerHTML=list();DK.speak(n+'명')}
   });
 }
 
@@ -181,12 +209,12 @@ function newGame(){P=Array.from({length:n},()=>({pos:1,res:new Map()}));cur=0;tu
 
 function turn(){
   clear();
-  const me=`${TEAM[cur]} 차례예요!`;
+  const me=n===1?'내 차례예요!':`${TEAM[cur]} 차례예요!`,meSay=n===1?'내 차례예요!':`${READ[cur]} 차례예요!`;
   DK.mount(root,`${DK.hbar(G.brand,true)}${board(cur)}${legend()}
   <div class="turn">${tok(cur)}<span>${me}<small>주사위를 굴려서 앞으로 가요</small></span></div>
   <div class="dice">${die(1)}<p class="dmsg" id="dm">주사위를<br>굴려 보세요</p></div>
   <div class="acts" id="nx"><button class="btn pri" data-act="roll">🎲 주사위 굴리기</button></div>${DK.DKU}`,{home,roll});
-  DK.speak(me+' 주사위를 굴려 보세요.');
+  DK.speak(meSay+' 주사위를 굴려 보세요.');
 }
 
 function roll(b){
@@ -219,7 +247,7 @@ function quiz(c){
   const t=T[c],N=DK.pad(c);
   const opts=DK.shuffle([{img:`img/q${N}-good.jpg`,t:t.ok[0],why:t.ok[1],ok:true},{img:`img/q${N}-bad.jpg`,t:t.no[0],why:t.no[1],ok:false}]);
   DK.mount(root,`${DK.hbar(G.brand,true)}
-  <span class="qn">${tok(cur)} ${TEAM[cur]} · ${c}번 칸</span>
+  <span class="qn">${tok(cur)} ${who(cur)} · ${c}번 칸</span>
   <div class="photo scene"><i class="tp"></i><span class="lb">${G.scene}</span><span class="cp"><img src="img/q${N}-scene.jpg" alt="${DK.esc(t.text)}"></span></div>
   ${DK.sayBig(t.text)}
   <p class="q">${G.ask}</p>
@@ -237,7 +265,8 @@ function quiz(c){
       const good=opts.find(x=>x.ok);
       fb.innerHTML=o.ok?`<p class="fb ok"><span>○</span><span>잘했어요! 내 권리를 표현했어요.<small>${DK.esc(o.why)}</small></span></p>`
         :`<p class="fb no"><span>△</span><span>표현하지 못하고 참았어요. 참지 말고 표현해 봐요.<small>${DK.esc(o.why)} → ○ ${DK.esc(good.why)}</small></span></p>`;
-      nx.innerHTML=`<button class="btn pri" id="nb">다음 팀 차례 ›</button>`;nx.querySelector('#nb').onclick=next;
+      fb.insertAdjacentHTML('beforeend',`<p class="tmp" style="margin:8px 0 0;text-align:center">🗣 ${G.say}</p>`);
+      nx.innerHTML=`<button class="btn pri" id="nb">${n===1?'계속 가기 ›':'다음 사람 차례 ›'}</button>`;nx.querySelector('#nb').onclick=next;
       DK.speak(o.ok?'잘했어요! 내 권리를 표현했어요. '+o.why:'표현하지 못하고 참았어요. 참지 말고 표현해 봐요. '+good.t);fb.scrollIntoView({behavior:'smooth',block:'nearest'});
     }
   });
@@ -248,22 +277,39 @@ function next(){cur=(cur+1)%n;turn()}
 
 function win(){
   clear();
-  const w=cur,name=TEAM[w];
-  const say=`${name} 승리! 가장 먼저 도착했어요!`;
-  // 임시: 팀별 정리(○ 표현한 미션·△ 참은 미션)는 프로토타입에 없어 덧붙임
+  const w=cur,solo=n===1,name=who(w);
+  const head=solo?'도착했어요!':G.win?`${name} 승리!`:`${name}이 가장 먼저 도착했어요!`;
+  const sub=solo?'끝까지 잘 왔어요!':G.win?'가장 먼저 도착했어요!':'게임이 끝났어요.';
+  const say=solo?'도착했어요! 끝까지 잘 왔어요!':G.win?`${whoSay(w)} 승리! 가장 먼저 도착했어요!`:`${whoSay(w)}이 가장 먼저 도착했어요! 게임이 끝났어요.`;
+  // 임시: 사람별 정리(맞힌 미션·어려웠던 미션)는 프로토타입에 없어 덧붙임
   const rk=P.map((p,i)=>({p,i})).sort((a,b)=>(b.i===w)-(a.i===w)||b.p.pos-a.p.pos);
   DK.mount(root,`${DK.hbar(G.brand,true)}
-  <div class="win"><span class="stamp">${tok(w)}<br>승리!</span><span class="wp" style="aspect-ratio:auto">${board(w)}</span><div class="wc"><h2>${name} 승리!</h2><p>가장 먼저 도착했어요!</p></div></div>
-  ${DK.sayBig(say)}
-  <div class="note"><h3>🎲 팀별 결과</h3><ul class="plist">${rk.map(({p,i})=>{
+  <div class="win"><span class="stamp">${tok(w)}<br>${solo||!G.win?'도착!':'승리!'}</span><span class="wp" style="aspect-ratio:auto">${board(w)}</span><div class="wc"><h2>${head}</h2><p>${sub}</p></div></div>
+  ${DK.sayBig(head+' '+sub)}
+  <div class="note"><h3>🎲 ${solo?'나의 결과':'사람별 결과'}</h3><ul class="plist">${rk.map(({p,i})=>{
     const ok=[...p.res.values()].filter(Boolean).length,bad=[...p.res].filter(([,v])=>!v).map(([c])=>c).sort((a,b)=>a-b);
-    return `<li>${tok(i)}<div><b>${TEAM[i]}</b><p>미션 ${p.res.size}개 중 ${ok}개 권리 표현${bad.length?'<br>'+bad.map(c=>`${c}번 칸 → <span>${DK.esc(q(T[c].ok[0]))}</span>`).join('<br>'):p.res.size?' 👍':''}</p></div><span class="rk">${i===w?'🏆 도착':p.pos+'번 칸'}</span></li>`}).join('')}</ul>
+    return `<li>${tok(i)}<div><b>${who(i)}</b><p>미션 ${p.res.size}개 중 ${ok}개 권리 표현${bad.length?'<br>'+bad.map(c=>`${c}번 칸 → <span>${DK.esc(q(T[c].ok[0]))}</span>`).join('<br>'):p.res.size?' 👍':''}</p></div><span class="rk">${i===w?'🏆 도착':p.pos+'번 칸'}</span></li>`}).join('')}</ul>
   <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">${G.done}</p></div>
-  <div class="acts"><button class="btn pri" data-act="again">↻ 다시 하기</button><button class="btn line" data-act="home">처음으로</button></div>${DK.DKU}`,{
-    home,again:people
+  <div class="acts"><button class="btn line" data-act="all">📋 다양한 상황 한눈에 보기</button><button class="btn pri" data-act="again">↻ 다시 하기</button><button class="btn line" data-act="home">처음으로</button></div>${DK.DKU}`,{
+    home,again:people,all
   });
-  DK.done({winner:name});
+  root.querySelector('.saybig [data-say]').dataset.say=say;
+  DK.done({winner:name,players:n});
   DK.speak(say);
+}
+
+// 결과 화면에서만 연다(게임 중에는 볼 수 없음): 모든 칸의 상황 목록 → 누르면 상황과 보기 2개, 정답 표시
+function all(){
+  clear();
+  DK.mount(root,`${DK.hbar(G.brand,true)}
+  <p class="q">다양한 상황 한눈에 보기</p><p class="qs">상황을 누르면 보기 2개와 ${G.okLabel}을 볼 수 있어요.</p>
+  <div class="alls">${MIS.map(c=>{const t=T[c],N=DK.pad(c);return `<details class="al"><summary><span class="no">${c}</span><img src="img/q${N}-thumb.jpg" alt=""><b>${DK.esc(t.text)}</b></summary>
+    <div class="ab"><img class="sc" src="img/q${N}-scene.jpg" alt="">
+    <div class="two">${[[t.ok,1,'good'],[t.no,0,'bad']].map(([o,ok,k])=>`<div class="${ok?'ok':'no'}"><span class="mk">${ok?'○':'△'}</span><img src="img/q${N}-${k}.jpg" alt=""><p>${DK.esc(q(o[0]))}</p>${ok?`<em>${G.okLabel}</em>`:''}</div>`).join('')}</div>
+    <p class="why">${DK.esc(t.ok[1])}</p></div></details>`}).join('')}</div>
+  <div class="acts"><button class="btn pri" data-act="back">‹ 결과로 돌아가기</button></div>${DK.DKU}`,{home,back:win});
+  root.querySelectorAll('details.al').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){const c=+d.querySelector('.no').textContent;DK.speak(`${c}번 칸. ${T[c].text}`)}}));
+  DK.speak('다양한 상황을 한눈에 볼 수 있어요. 상황을 눌러 보세요.');
 }
 
 home();

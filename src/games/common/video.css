@@ -1,0 +1,15 @@
+/* 영상 QR 활동 공통(후3-1·후3-2·중3-2) */
+.vbox{position:relative;margin:16px 2px 0;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 8px 18px rgba(60,40,20,.22)}
+.vbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vnote{margin:8px 4px 0;font-size:13px;color:var(--muted);text-align:center}
+.talk{position:relative;background:var(--paper);border:1px solid var(--line);box-shadow:3px 3px 0 var(--line);padding:16px 14px 12px;margin:18px 2px 0}
+.talk h2{margin:0 0 10px;font:var(--hw) 24px var(--fh)}
+.talk ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.talk li{display:flex;align-items:flex-start;gap:10px;background:#fff;border-radius:10px;padding:10px 10px;box-shadow:0 2px 6px rgba(60,40,20,.1)}
+.talk li>b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 14px var(--fb)}
+.talk li>span{flex:1;font:700 17px/1.45 var(--fb)}
+.talk li .spk{width:34px;height:34px}
+.talk .hint{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.talk.lock{opacity:.55}
+.talk.lock ol{filter:blur(3px);pointer-events:none}
+.talk .lk{position:absolute;inset:auto 0 40% 0;text-align:center;font:700 15px var(--fb);color:var(--ac)}

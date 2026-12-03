@@ -46,6 +46,8 @@ a.card:active{transform:scale(.97)}
 /* 11/02 자료로 새로 추가·변경된 게임 */
 .new{position:absolute;top:10px;right:10px;font:700 11px var(--fm);letter-spacing:.08em;color:#fff;background:var(--ac);border-radius:4px;padding:1px 6px;transform:rotate(4deg)}
 .img .bd.tbd{color:var(--muted);font-weight:900}
+.img .bd.vnone{color:#fff;background:#8a8178;border-color:#8a8178}
+.img .bd.vok{color:#3f6fa8;background:#eaf1fa;border-color:#3f6fa8}
 .img small{font-size:12px;line-height:1.4;flex-basis:100%}
 a.card .img{margin-top:6px}
 div.card{background:var(--paper);border:1.5px dashed var(--line)}
@@ -104,6 +106,8 @@ const MIDDLE=[
  {code:'중1-4',name:'지석 씨의 요금제 고르기',href:'games/m1-4/index.html',img:'na',isNew:1},
  {code:'중2-2',name:'나의 건강 계산기',href:'games/m8-2/index.html',img:'ok',isNew:1},
  {code:'중2-3',name:'생활 뉴스: 참지 마세요',href:'games/m8-3/index.html',img:'ok',isNew:1},
+ {code:'중3-1',name:'건강 뉴스 함께 보기',vid:'none'},
+ {code:'중3-2',name:'문진표 질병 확인하기',href:'games/m-disease/index.html',img:'ok',vid:'ok',isNew:1},
  {code:'중3-3',name:'나만의 건강검진 순서',href:'games/m-check/index.html',img:'ok',isNew:1},
  {code:'중4-2',name:'약 먹을 시간 알아보기',href:'games/m2-2/index.html',img:'na',isNew:2},
  {code:'중4-3',name:'약 먹고 나타날 수 있는 이상 증상 알아보기',href:'games/m2-3/index.html',img:'ok',isNew:2},
@@ -118,12 +122,16 @@ const MIDDLE=[
  {code:'중8-4',name:'학대 상황 찾기',href:'games/m7-4/index.html',img:'ok',isNew:2},
  {code:'중9-1',name:'나에게 필요한 서비스 이상형 월드컵',href:'games/m6-1/index.html',img:'ok'},
  {code:'중9-2',name:'내가 살고 싶은 집',href:'games/m6-2/index.html',img:'ok'},
- {code:'중9-3',name:'연락처를 찾아주세요',href:'games/m6-3/index.html',img:'na'}
+ {code:'중9-3',name:'연락처 찾기',href:'games/m6-3/index.html',img:'na'}
 ];
 const LATE=[
  {code:'후1-1',name:'나에게 맞는 도움 고르기',href:'games/h3-1/index.html',img:'ok',isNew:2},
+ {code:'후1-2',name:'(영상) 성호 씨의 일상 위기 대처',vid:'none'},
  {code:'후2-1',name:'몸이 보내는 위급 신호 알아보기',href:'games/h4-1/index.html',img:'ok',isNew:2},
  {code:'후2-3',name:'휴대전화로 119 신고하기',href:'games/h4-3/index.html',img:'ok',isNew:2},
+ {code:'후3-1',name:'(영상) 은주 씨의 내 재산 지키기',href:'games/h-protect/index.html',img:'ok',vid:'ok',isNew:1},
+ {code:'후3-2',name:'(영상) 성호 씨의 재산관리',href:'games/h-manage/index.html',img:'ok',vid:'ok',isNew:1},
+ {code:'후5-2',name:'(영상) 은주 씨의 추억 나누기',vid:'none'},
  {code:'후5-2',name:'나의 추억 카드 만들기',href:'games/h5-2/index.html',img:'ok',isNew:2}
 ];
 const SECTIONS=[['성인 전기','EARLY',EARLY],['성인 중기','MIDDLE',MIDDLE],['성인 후기','LATE',LATE]];
@@ -182,6 +190,7 @@ async function saveQR(g,url,color){
  c.toBlob(bl=>{a.href=URL.createObjectURL(bl);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png');
 }
 const IMG={ok:'있음',part:'일부',none:'없음',na:'필요 없음'};
+// vid: 영상 QR 활동(12/02~). ok=영상 있음 · none=「동영상 미제작」(영상이 아직 오지 않음, 카드는 개발 전 종이)
 const root=document.getElementById('games');
 SECTIONS.forEach(([title,en,games])=>{const course=title;
 const h=document.createElement('h2');h.className='sec';h.textContent=title;
@@ -213,6 +222,8 @@ games.forEach(g=>{
  bd.textContent=IMG[g.img]||'미정';
  img.append('이미지',bd);
  if(g.imgNote){const s=document.createElement('small');s.textContent=g.imgNote;img.append(s)}
+ if(g.vid==='none'){img.innerHTML='';const v=document.createElement('span');v.className='bd vnone';v.textContent='🎬 동영상 미제작';img.append(v)}
+ else if(g.vid==='ok'){const v=document.createElement('span');v.className='bd vok';v.textContent='🎬 동영상';img.append(v)}
  el.append(img);
  if(g.href){const go=document.createElement('span');go.className='go';go.textContent='시작하기 →';el.append(go)}
  li.append(el);

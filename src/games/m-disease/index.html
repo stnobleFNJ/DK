@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>문진표 질병 확인하기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common/paper.css">
+<link rel="stylesheet" href="../common/video.css">
+<style>
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 2px 0}
+.dc{position:relative;display:flex;flex-direction:column;background:#fff;border:2.5px solid transparent;border-radius:12px;padding:6px 6px 8px;box-shadow:0 4px 10px rgba(60,40,20,.14);text-align:left}
+.dc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.dc b{font:var(--hw) 21px/1.2 var(--fh);margin:6px 4px 0}
+.dc small{margin:2px 4px 0;font:700 12px var(--fb);color:var(--muted)}
+.dc.done{border-color:var(--ok)}
+.dc .ck{position:absolute;right:10px;top:10px;padding:2px 8px;border-radius:99px;background:var(--ok);color:#fff;font:800 12px var(--fb)}
+.ttl{display:flex;align-items:center;gap:8px;margin:14px 0 0}
+.ttl .chip{flex:none}
+.ttl h2{margin:0;font:var(--hw) 26px var(--fh)}
+.ask{margin:16px 2px 0;padding:14px 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.ask .aq{display:flex;align-items:flex-start;gap:8px;margin:0;font:var(--hw) 22px/1.35 var(--fh)}
+.ask .aq span{flex:1}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.three button{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 4px;border-radius:12px;border:2.5px solid var(--line);background:#fff;font:800 17px var(--fb)}
+.three button.on{border-color:var(--ac);background:#fbeee9;color:var(--ac)}
+.ok2{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.mine{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.mine li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:8px 10px;box-shadow:0 2px 6px rgba(60,40,20,.1)}
+.mine li img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.mine li span{flex:1;font:700 16px var(--fb)}
+.mine li em{font-style:normal;font:800 14px var(--fb);padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.mine li em.y{background:#fbeee9;color:var(--ac)}
+.mine li em.n{background:#eef4e4;color:var(--ok)}
+@media print{body{background:#fff}.hbar,.acts,.dku,dialog{display:none!important}.app{box-shadow:none;background:#fff}}
+</style>
+</head>
+<body data-track="hub">
+<div class="stage"><main class="app" id="app"></main></div>
+<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>건강검진 문진표에 나오는 병 8가지를 하나씩 골라요.</li><li>짧은 영상을 보고 어떤 병인지 알아봐요.</li><li>“내가 ○○이 있다는 말을 의사에게 들은 적이 있나요?”에 있어요·없어요·모르겠어요 중 골라요.</li><li>다 고르면 [나의 문진표]가 완성돼요.</li></ol><p>모르겠어요도 괜찮아요. 의사 선생님이 함께 봐요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
+<script src="../common/game.js"></script>
+<script>
+const BRAND={mark:'문',html:'문진표 <b>질병 확인하기</b>'};
+// 영상 8개 = data/영상_큐알 요청(1202)/문진표질병(tools/gen_videos_1202.py). 질문·보기 = 영상 마지막 화면 「진단 경험을 확인해요」 그대로.
+// 임시: 병의 순서와 한 줄 설명(d)은 영상 첫 장면을 보고 정했다(기획자 확인 필요).
+const D=[
+  {k:'stroke',  n:'뇌졸중',      d:'뇌 혈관이 막히거나 터져요'},
+  {k:'mi',      n:'심근경색',    d:'갑자기 가슴이 심하게 아파요'},
+  {k:'angina',  n:'협심증',      d:'걷다가 가슴이 아파요'},
+  {k:'bp',      n:'고혈압',      d:'피가 혈관 벽을 미는 힘이 세요'},
+  {k:'diabetes',n:'당뇨병',      d:'피 속에 포도당이 많아요'},
+  {k:'lipid',   n:'이상지질혈증',d:'피 속에 지방이 너무 많아요'},
+  {k:'tb',      n:'폐결핵',      d:'작은 균이 폐에 병을 일으켜요'},
+  {k:'hepb',    n:'B형간염',     d:'간에 병이 생겨요'}
+];
+const OPT=['있어요','없어요','모르겠어요'],CLS={'있어요':'y','없어요':'n','모르겠어요':''};
+const q=d=>`내가 ${d.n}${DK.iga(d.n)} 있다는 말을 의사에게 들은 적이 있나요?`;
+const root=document.getElementById('app');
+let ans={};
+
+function home(){
+  const n=Object.keys(ans).length,intro='문진표 질병 확인하기. 건강검진 문진표에 나오는 병 8가지를 영상으로 알아보고, 의사에게 들은 적이 있는지 골라 봐요.';
+  DK.mount(root,`${DK.hbar(BRAND)}
+  <section class="hero"><span class="eb">Health questionnaire</span><h1 class="h1">문진표<br><em>질병 확인하기</em></h1><p>건강검진 문진표에 나오는 병 8가지를 영상으로 알아봐요. 보고 싶은 병을 눌러요.</p></section>
+  <div class="dgrid">${D.map((d,i)=>`<button class="dc${ans[d.k]?' done':''}" data-act="pick" data-i="${i}">${ans[d.k]?`<span class="ck">✓ ${ans[d.k]}</span>`:''}<img src="img/${d.k}.jpg" alt=""><b>${d.n}</b><small>${d.d}</small></button>`).join('')}</div>
+  <div class="acts">${n===D.length?'<button class="btn pri" data-act="res">📋 나의 문진표 보기</button>':`<button class="btn pri" data-act="next">${n?'다음 병 보기':'▶ 처음부터 보기'} (${n}/${D.length})</button>`}<button class="btn sec" data-say="${intro}">🔊 듣기</button></div>${DK.DKU}`,{
+    pick:b=>show(+b.dataset.i),next:()=>show(Math.max(0,D.findIndex(d=>!ans[d.k]))),res:result
+  });
+}
+
+function show(i){
+  const d=D[i];
+  DK.mount(root,`${DK.hbar(BRAND,true)}
+  ${DK.seg(D.length,i)}
+  <div class="ttl"><span class="chip">${i+1} / ${D.length}</span><h2>${d.n}</h2></div>
+  <div class="vbox"><video id="v" src="video/${d.k}.mp4" poster="img/${d.k}.jpg" controls playsinline preload="metadata"></video></div>
+  <p class="vnote">소리를 켜고 봐요. 영상이 끝나면 아래 질문에 답해요.</p>
+  <div class="ask" data-private><p class="aq"><span>${q(d)}</span><button class="spk" data-say="${DK.esc(q(d))}" aria-label="질문 듣기">${DK.SPK}</button></p>
+    <div class="three">${OPT.map(o=>`<button class="${ans[d.k]===o?'on':''}" data-act="ans" data-v="${o}">${o}</button>`).join('')}</div>
+    <p class="ok2">모르겠어요도 괜찮아요. 의사 선생님이 함께 봐요.</p></div>
+  <div class="acts two"><button class="btn sec" data-act="list">목록 보기</button><button class="btn pri" data-act="go" ${ans[d.k]?'':'disabled'}>${Object.keys(ans).length>=D.length||(Object.keys(ans).length===D.length-1&&!ans[d.k])?'나의 문진표 보기 ›':'다음 병 ›'}</button></div>${DK.DKU}`,{
+    home,list:home,
+    ans:b=>{ans[d.k]=b.dataset.v;root.querySelectorAll('.three button').forEach(x=>x.classList.toggle('on',x===b));const g=root.querySelector('[data-act=go]');g.disabled=false;g.textContent=Object.keys(ans).length===D.length?'나의 문진표 보기 ›':'다음 병 ›';DK.speak(b.dataset.v)},
+    go:()=>{const n=D.findIndex((x,j)=>j>i&&!ans[x.k]),m=D.findIndex(x=>!ans[x.k]);n>=0?show(n):m>=0?show(m):result()}
+  });
+  const v=root.querySelector('#v');
+  v.play().catch(()=>{});
+  v.addEventListener('ended',()=>{root.querySelector('.ask').scrollIntoView({behavior:'smooth',block:'center'});DK.speak(q(d))});
+}
+
+function result(){
+  const cnt=o=>D.filter(d=>ans[d.k]===o).length;
+  DK.mount(root,`${DK.hbar(BRAND,true)}
+  <div class="talk"><i class="stamp" style="background:var(--ok)">완성!</i><h2>📋 나의 문진표</h2><p style="margin:0">병 8가지를 모두 확인했어요. 건강검진 때 문진표에 이렇게 적어요.</p>
+    <ul class="mine" data-private>${D.map(d=>`<li><img src="img/${d.k}.jpg" alt=""><span>${d.n}</span><em class="${CLS[ans[d.k]]}">${ans[d.k]}</em></li>`).join('')}</ul>
+    <p class="ok2">있어요 ${cnt('있어요')}개 · 없어요 ${cnt('없어요')}개 · 모르겠어요 ${cnt('모르겠어요')}개 — 모르는 것은 의사 선생님께 물어봐요.</p></div>
+  <p class="vnote">고른 답은 이 화면에만 보이고, 어디에도 보내지 않아요.</p>
+  <div class="acts two"><button class="btn sec" data-act="print">🖨 인쇄하기</button><button class="btn pri" data-act="again">↻ 다시 하기</button></div>${DK.DKU}`,{
+    home,again:()=>{ans={};home()},print:()=>{try{speechSynthesis.cancel()}catch(e){}window.print()}
+  });
+  DK.done({count:D.length},{noText:true});
+  DK.speak('나의 문진표가 완성됐어요! 모르는 것은 의사 선생님께 물어봐요.');
+}
+
+home();
+</script>
+</body>
+</html>

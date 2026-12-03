@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>성호 씨의 재산관리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common/paper.css">
+<link rel="stylesheet" href="../common/video.css">
+</head>
+<body>
+<div class="stage"><main class="app" id="app"></main></div>
+<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>▶ 버튼을 눌러 영상을 봐요.</li><li>영상을 다 보면 「이야기 나누기」 질문이 나와요.</li><li>질문을 보고 선생님, 친구와 이야기해요.</li></ol><p>다시 보고 싶으면 ↻ 다시 보기를 눌러요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
+<script src="../common/game.js"></script>
+<script>
+// 영상 = 「후3-2 영상.mp4」(data/영상_큐알 요청(1202), tools/gen_videos_1202.py). 질문 = 영상 마지막 화면 「영상을 본 뒤 이야기 나누기」 그대로.
+const V={
+  brand:{mark:'성',html:'성호 씨의 <b>재산관리</b>'},
+  eb:'Managing my money',
+  h1:'성호 씨의<br><em>재산관리</em>',
+  intro:'성호 씨는 돈을 어떻게 계획하고 썼을까요? 영상을 보고 함께 이야기해 봐요.',
+  qs:['성호 씨는 누구와 돈 쓸 계획을 세웠나요?','이번 달에 어떤 돈을 먼저 챙겼나요?','성호 씨가 하고 싶은 활동은 무엇인가요?','아프거나 이사할 때 쓸 돈은 어떻게 준비하기로 했나요?']
+};
+</script>
+<script src="../common/video.js"></script>
+</body>
+</html>

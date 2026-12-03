@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>하루 계획하기</title>
+<title>내일 계획 만들기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>주제를 고르고, 하고 싶은 활동을 골라요. 보기에 없으면 직접 써요.</li><li>장소, 함께할 사람, 시간을 골라요.</li><li>내가 고른 것을 살펴보고 「계획 완성하기」를 눌러요.</li></ol><p>정답은 없어요. 시간은 고르지 않아도 돼요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'하',html:'하루 <b>계획하기</b>'};
+const BRAND={mark:'하',html:'내일 계획 <b>만들기</b>'};
 /* 11/18 수정 의견(오승은): 주제 4개 × 활동 3개 + 직접 쓰기. 진행·발문은 메모의 Canva 웹앱(하루 계획하기)을 따랐다.
    do: 문장에 넣는 꼴(“나는 … 식사하고 싶어요.”), with: 이 활동이 이미 정해 주는 함께할 사람 */
 const THEMES=[
@@ -118,9 +118,9 @@ function sentence(){
 function home(){
   quiet();P=fresh();
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">나의 선택, 나의 계획</span><h1 class="h1">하루<br><em>계획하기</em></h1><p>내가 하고 싶은 활동을 골라 나만의 하루를 계획해 봐요.</p></section>
+  <section class="hero"><span class="eb">나의 선택, 나의 계획</span><h1 class="h1">내일 계획<br><em>만들기</em></h1><p>내가 하고 싶은 활동을 골라 나만의 하루를 계획해 봐요.</p></section>
   <div class="photo tilt-l"><i class="tp"></i><span class="cp"><img src="img/start.jpg" alt="창가에서 차를 마시며 다이어리에 계획을 적는 사람"></span><span class="ct">내가 정하는 나의 하루<small>무엇을 · 어디에서 · 누구와 · 언제</small></span></div>
-  <div class="acts"><button class="btn pri" data-act="start">시작하기</button><button class="btn sec" data-say="하루 계획하기. 내가 하고 싶은 활동을 골라 나만의 하루를 계획해 봐요.">🔊 듣기</button></div>${DK.DKU}`,{start:()=>step(1)});
+  <div class="acts"><button class="btn pri" data-act="start">시작하기</button><button class="btn sec" data-say="내일 계획 만들기. 내가 하고 싶은 활동을 골라 나만의 하루를 계획해 봐요.">🔊 듣기</button></div>${DK.DKU}`,{start:()=>step(1)});
 }
 
 const head=n=>`${DK.hbar(BRAND,true)}${DK.seg(5,n-1)}<span class="stepno">${n}/5</span>

@@ -33,7 +33,7 @@ dialog.zoom button{margin-top:10px}
 <dialog id="zoom" class="zoom" aria-label="사진 크게 보기"><img id="zimg" alt=""><button onclick="this.closest('dialog').close()">닫기</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'주',html:'다른 사람의 <b>한 주</b>'};
+const BRAND={mark:'주',html:'다른 사람의 <b>한 주 살펴보기</b>'};
 const PH=[
   {n:'대화 내용',img:'img/chat.jpg',alt:'영미와 나눈 대화. 5월 18일 (월요일). 함께 찍은 사진을 보냈어요.'},
   {n:'영수증',img:'img/receipt.jpg',alt:'생애중화요리 영수증. 2026-05-21 13:25. 탕수육 1, 짬뽕 2, 합계 44,000원'},
@@ -60,10 +60,10 @@ function zoom(i){const z=document.getElementById('zoom'),im=document.getElementB
 function home(){
   clear();
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Look at a week</span><h1 class="h1">다른 사람의 한 주를<br><em>살펴봐요!</em></h1><p>대화, 영수증, 영화 입장권 사진이 하나씩 나와요. 사진에서 날짜를 찾아 알맞은 보기를 골라 보세요.</p></section>
+  <section class="hero"><span class="eb">Look at a week</span><h1 class="h1">다른 사람의 한 주를<br><em>살펴봐요!</em></h1><p>대화, 영수증, 영화 입장권 사진이 하나씩 나와요. 사진에 나오는 날짜를 유심히 보고 질문 3개에 답해 보세요.</p></section>
   <div class="picks two">${PH.slice(0,2).map((p,i)=>`<div class="photo pick"><i class="tp"></i><span class="cp"><img src="${p.img}" alt="${p.alt}"></span><span class="ct">${p.n}</span></div>`).join('')}</div>
-  <div class="photo tilt-r" style="margin:18px 40px 0"><i class="tp"></i><span class="cp"><img src="${PH[2].img}" alt="${PH[2].alt}"></span><span class="ct">${PH[2].n}<small>질문 3개를 풀어요</small></span></div>
-  <div class="acts"><button class="btn pri" data-act="start">시작하기</button><button class="btn sec" data-say="다른 사람의 한 주를 살펴봐요. 사진에서 날짜를 찾아 알맞은 보기를 골라 보세요.">🔊 듣기</button></div>${DK.DKU}`,{start:()=>quiz(0)});
+  <div class="photo tilt-r" style="margin:18px 40px 0"><i class="tp"></i><span class="cp"><img src="${PH[2].img}" alt="${PH[2].alt}"></span><span class="ct">${PH[2].n}</span></div>
+  <div class="acts"><button class="btn pri" data-act="start">시작하기</button><button class="btn sec" data-say="다른 사람의 한 주를 살펴봐요. 사진에 나오는 날짜를 유심히 보고 질문 3개에 답해 보세요.">🔊 듣기</button></div>${DK.DKU}`,{start:()=>quiz(0)});
 }
 
 function quiz(i){

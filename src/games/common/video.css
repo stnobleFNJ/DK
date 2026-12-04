@@ -13,3 +13,10 @@
 .talk.lock{opacity:.55}
 .talk.lock ol{filter:blur(3px);pointer-events:none}
 .talk .lk{position:absolute;inset:auto 0 40% 0;text-align:center;font:700 15px var(--fb);color:var(--ac)}
+.vhero{padding-bottom:0}.vhero .h1{font-size:30px}
+.unmute{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 20px;border-radius:99px;border:0;background:rgba(0,0,0,.72);color:#fff;font:800 18px var(--fb);box-shadow:0 4px 12px rgba(0,0,0,.35);animation:vpulse 1.4s infinite}
+@keyframes vpulse{50%{transform:translate(-50%,-50%) scale(1.07)}}
+.btn[disabled]{opacity:.45}
+.soon{margin:18px 2px 0;padding:28px 16px;text-align:center;background:var(--paper);border:2px dashed var(--line);border-radius:14px}
+.soon b{font-size:44px}.soon h2{margin:6px 0 8px;font:var(--hw) 26px var(--fh)}.soon p{margin:0;color:var(--muted);line-height:1.6}
+.three button[disabled]{opacity:.4}

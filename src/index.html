@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QR활동 목록</title>
+<title>QR 활동 목록</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -72,7 +72,7 @@ a.card .go{white-space:nowrap}
 </head>
 <body>
 <div class="wrap">
-<header><span class="eb">생애주기 · 성인</span><h1>QR활동 <em>목록</em></h1></header>
+<header><span class="eb">생애주기 · 성인</span><h1>QR 활동 <em>목록</em></h1></header>
 <div id="games"></div>
 </div>
 <script src="games/common/qrcode.js"></script>
@@ -106,7 +106,7 @@ const MIDDLE=[
  {code:'중1-4',name:'지석 씨의 요금제 고르기',href:'games/m1-4/index.html',img:'na',isNew:1},
  {code:'중2-2',name:'나의 건강 계산기',href:'games/m8-2/index.html',img:'ok',isNew:1},
  {code:'중2-3',name:'생활 뉴스: 참지 마세요',href:'games/m8-3/index.html',img:'ok',isNew:1},
- {code:'중3-1',name:'건강 뉴스 함께 보기',vid:'none'},
+ {code:'중3-1',name:'건강 뉴스 함께 보기',href:'games/m-news/index.html',vid:'none',isNew:1},
  {code:'중3-2',name:'문진표 질병 확인하기',href:'games/m-disease/index.html',img:'ok',vid:'ok',isNew:1},
  {code:'중3-3',name:'나만의 건강검진 순서',href:'games/m-check/index.html',img:'ok',isNew:1},
  {code:'중4-2',name:'약 먹을 시간 알아보기',href:'games/m2-2/index.html',img:'na',isNew:2},
@@ -126,12 +126,12 @@ const MIDDLE=[
 ];
 const LATE=[
  {code:'후1-1',name:'나에게 맞는 도움 고르기',href:'games/h3-1/index.html',img:'ok',isNew:2},
- {code:'후1-2',name:'(영상) 성호 씨의 일상 위기 대처',vid:'none'},
+ {code:'후1-2',name:'(영상) 성호 씨의 일상 위기 대처',href:'games/h-crisis/index.html',vid:'none',isNew:1},
  {code:'후2-1',name:'몸이 보내는 위급 신호 알아보기',href:'games/h4-1/index.html',img:'ok',isNew:2},
  {code:'후2-3',name:'휴대전화로 119 신고하기',href:'games/h4-3/index.html',img:'ok',isNew:2},
  {code:'후3-1',name:'(영상) 은주 씨의 내 재산 지키기',href:'games/h-protect/index.html',img:'ok',vid:'ok',isNew:1},
  {code:'후3-2',name:'(영상) 성호 씨의 재산관리',href:'games/h-manage/index.html',img:'ok',vid:'ok',isNew:1},
- {code:'후5-2',name:'(영상) 은주 씨의 추억 나누기',vid:'none'},
+ {code:'후5-2',name:'(영상) 은주 씨의 추억 나누기',href:'games/h-memory/index.html',vid:'none',isNew:1},
  {code:'후5-2',name:'나의 추억 카드 만들기',href:'games/h5-2/index.html',img:'ok',isNew:2}
 ];
 const SECTIONS=[['성인 전기','EARLY',EARLY],['성인 중기','MIDDLE',MIDDLE],['성인 후기','LATE',LATE]];
@@ -190,7 +190,7 @@ async function saveQR(g,url,color){
  c.toBlob(bl=>{a.href=URL.createObjectURL(bl);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png');
 }
 const IMG={ok:'있음',part:'일부',none:'없음',na:'필요 없음'};
-// vid: 영상 QR 활동(12/02~). ok=영상 있음 · none=「동영상 미제작」(영상이 아직 오지 않음, 카드는 개발 전 종이)
+// vid: 영상 QR 활동(12/02~). ok=영상 있음 · none=「동영상 미제작」(영상이 아직 오지 않음. 12/04부터 자리 페이지+QR을 미리 만든다: 영상이 오면 그 폴더에 video.mp4를 넣고 vid:'ok')
 const root=document.getElementById('games');
 SECTIONS.forEach(([title,en,games])=>{const course=title;
 const h=document.createElement('h2');h.className='sec';h.textContent=title;

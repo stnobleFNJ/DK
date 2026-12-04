@@ -1,4 +1,4 @@
-"""첫 화면(src/index.html)의 목록으로 docs/QR활동목록.xlsx 를 만든다: 과정별 시트에 차시·게임 이름·URL·QR 이미지.
+"""첫 화면(src/index.html)의 목록으로 docs/QR 활동 목록.xlsx 를 만든다: 과정별 시트에 차시·게임 이름·URL·QR 이미지.
 사용: python tools/build_qr_excel.py   (playwright + Edge, openpyxl 필요)
 QR은 첫 화면의 「QR 저장」 그림과 같다(내용은 index.html의 PROD 주소).
 """
@@ -19,7 +19,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'docs' / 'QR활동목록.xlsx'
+OUT = ROOT / 'docs' / 'QR 활동 목록.xlsx'
 COLOR = {'성인 전기': 'F07C54', '성인 중기': '3DA27C', '성인 후기': '8E5AA8'}
 W = 170   # 엑셀에 보이는 QR 폭(px). 그림 자체는 640px 그대로 들어간다
 
@@ -67,7 +67,7 @@ def main():
         ws = wb.create_sheet(title)
         for c, w in zip('ABCD', (11, 38, 54, 28)):
             ws.column_dimensions[c].width = w
-        ws['A1'] = f'QR활동 목록 · {title}'
+        ws['A1'] = f'QR 활동 목록 · {title}'
         ws['A1'].font = Font(name=F, size=16, bold=True, color=COLOR[title])
         ws.row_dimensions[1].height = 34
         ws['A1'].alignment = Alignment(vertical='center')

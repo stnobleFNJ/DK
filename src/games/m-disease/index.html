@@ -39,8 +39,9 @@
 </head>
 <body data-track="hub">
 <div class="stage"><main class="app" id="app"></main></div>
-<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>건강검진 문진표에 나오는 병 8가지를 하나씩 골라요.</li><li>짧은 영상을 보고 어떤 병인지 알아봐요.</li><li>“내가 ○○이 있다는 말을 의사에게 들은 적이 있나요?”에 있어요·없어요·모르겠어요 중 골라요.</li><li>다 고르면 [나의 문진표]가 완성돼요.</li></ol><p>모르겠어요도 괜찮아요. 의사 선생님이 함께 봐요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
+<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>건강검진 문진표에 나오는 병 8가지를 하나씩 골라요.</li><li>병을 고르면 짧은 영상이 바로 나와요. 소리가 안 나면 「🔊 소리 켜기」를 눌러요.</li><li>영상을 끝까지 보면 질문에 답할 수 있어요.</li><li>“내가 ○○이 있다는 말을 의사에게 들은 적이 있나요?”에 있어요·없어요·모르겠어요 중 골라요.</li><li>다 고르면 [나의 문진표]가 완성돼요.</li></ol><p>모르겠어요도 괜찮아요. 의사 선생님이 함께 봐요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
+<script src="../common/video.js"></script>
 <script>
 const BRAND={mark:'문',html:'문진표 <b>질병 확인하기</b>'};
 // 영상 8개 = data/영상_큐알 요청(1202)/문진표질병(tools/gen_videos_1202.py). 질문·보기 = 영상 마지막 화면 「진단 경험을 확인해요」 그대로.
@@ -75,19 +76,20 @@ function show(i){
   DK.mount(root,`${DK.hbar(BRAND,true)}
   ${DK.seg(D.length,i)}
   <div class="ttl"><span class="chip">${i+1} / ${D.length}</span><h2>${d.n}</h2></div>
-  <div class="vbox"><video id="v" src="video/${d.k}.mp4" poster="img/${d.k}.jpg" controls playsinline preload="metadata"></video></div>
-  <p class="vnote">소리를 켜고 봐요. 영상이 끝나면 아래 질문에 답해요.</p>
+  <div class="vbox"><video id="v" src="video/${d.k}.mp4" poster="img/${d.k}.jpg" controls playsinline preload="auto"></video></div>
+  <p class="vnote">소리를 켜고 봐요. 영상을 끝까지 보면 아래 질문에 답할 수 있어요.</p>
   <div class="ask" data-private><p class="aq"><span>${q(d)}</span><button class="spk" data-say="${DK.esc(q(d))}" aria-label="질문 듣기">${DK.SPK}</button></p>
-    <div class="three">${OPT.map(o=>`<button class="${ans[d.k]===o?'on':''}" data-act="ans" data-v="${o}">${o}</button>`).join('')}</div>
-    <p class="ok2">모르겠어요도 괜찮아요. 의사 선생님이 함께 봐요.</p></div>
+    <div class="three">${OPT.map(o=>`<button class="${ans[d.k]===o?'on':''}" data-act="ans" data-v="${o}" ${ans[d.k]?'':'disabled'}>${o}</button>`).join('')}</div>
+    <p class="ok2">${ans[d.k]?'모르겠어요도 괜찮아요. 의사 선생님이 함께 봐요.':'영상을 끝까지 보면 답을 고를 수 있어요.'}</p></div>
   <div class="acts two"><button class="btn sec" data-act="list">목록 보기</button><button class="btn pri" data-act="go" ${ans[d.k]?'':'disabled'}>${Object.keys(ans).length>=D.length||(Object.keys(ans).length===D.length-1&&!ans[d.k])?'나의 문진표 보기 ›':'다음 병 ›'}</button></div>${DK.DKU}`,{
     home,list:home,
     ans:b=>{ans[d.k]=b.dataset.v;root.querySelectorAll('.three button').forEach(x=>x.classList.toggle('on',x===b));const g=root.querySelector('[data-act=go]');g.disabled=false;g.textContent=Object.keys(ans).length===D.length?'나의 문진표 보기 ›':'다음 병 ›';DK.speak(b.dataset.v)},
     go:()=>{const n=D.findIndex((x,j)=>j>i&&!ans[x.k]),m=D.findIndex(x=>!ans[x.k]);n>=0?show(n):m>=0?show(m):result()}
   });
   const v=root.querySelector('#v');
-  v.play().catch(()=>{});
-  v.addEventListener('ended',()=>{root.querySelector('.ask').scrollIntoView({behavior:'smooth',block:'center'});DK.speak(q(d))});
+  DKV.play(v);
+  DKV.watch(v,()=>{root.querySelectorAll('.three button').forEach(x=>x.disabled=false);root.querySelector('.ask .ok2').textContent='모르겠어요도 괜찮아요. 의사 선생님이 함께 봐요.';root.querySelector('.ask').scrollIntoView({behavior:'smooth',block:'center'});DK.speak(q(d))},
+    ()=>{if(!ans[d.k])root.querySelector('.ask .ok2').textContent='영상을 건너뛰었어요. 끝까지 보면 답을 고를 수 있어요.'});
 }
 
 function result(){

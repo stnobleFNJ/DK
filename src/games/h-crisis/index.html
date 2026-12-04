@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>성호 씨의 일상 위기 대처</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common/paper.css">
+<link rel="stylesheet" href="../common/video.css">
+</head>
+<body>
+<div class="stage"><main class="app" id="app"></main></div>
+<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>들어오면 영상이 바로 나와요. 소리가 안 나면 「🔊 소리 켜기」를 눌러요.</li><li>영상을 끝까지 보면 「이야기 나누기」 질문이 열려요.</li><li>질문을 보고 선생님, 친구와 이야기해요.</li></ol><p>다시 보고 싶으면 ↻ 다시 보기를 눌러요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
+<script src="../common/game.js"></script>
+<script>
+// 자리 페이지(12/04): 영상 = 「후1-2 영상」 아직 안 옴. 영상이 오면 video.mp4·poster.jpg 를 넣고(tools/gen_videos_1202.py) qs 에 영상 마지막 화면 질문을 넣는다.
+const V={
+  brand:{mark:'성',html:'성호 씨의 <b>일상 위기 대처</b>'},
+  eb:'Handling everyday crises',
+  h1:'성호 씨의<br><em>일상 위기 대처</em>',
+  intro:'성호 씨는 일상의 위기를 어떻게 이겨 냈을까요? 영상을 보고 함께 이야기해 봐요.',
+  qs:[]
+};
+</script>
+<script src="../common/video.js"></script>
+</body>
+</html>

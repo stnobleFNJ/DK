@@ -75,7 +75,7 @@ const look=s=>`img/look/${s.g}-${s.top}${s.bottom}${s.shoes}.jpg`;
 
 const root=document.getElementById('app');
 let sel={},timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 
 /* 옷차림 보드: 상의·하의·신발 칸. 아직 안 고른 칸은 점선 */

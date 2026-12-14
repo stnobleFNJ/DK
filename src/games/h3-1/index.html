@@ -91,7 +91,7 @@ const img=(t,i)=>`img/${t.k}-${i+1}.jpg`;
 const root=document.getElementById('app');
 const store=DK.store('dk-h3-1:');
 let sel=T.map(()=>[]),timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const today=()=>{const d=new Date();return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
 
@@ -152,7 +152,7 @@ function result(date){
   <div class="acts three"><button class="btn sec" data-act="again">↻ 다시 고르기</button><button class="btn line" data-act="save">💾 저장하기</button><button class="btn pri" data-act="print">🖨 인쇄하기</button></div>${DK.DKU}`,{
     home,
     again:()=>{sel=T.map(()=>[]);topic(0)},
-    print:()=>{try{speechSynthesis.cancel()}catch(e){};window.print()},
+    print:()=>{DK.hush();window.print()},
     save:async b=>{
       store.set('last',{date,sel});
       b.disabled=true;

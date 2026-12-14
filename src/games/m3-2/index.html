@@ -77,7 +77,7 @@ const Q=[
 
 const root=document.getElementById('app');
 let sel={},timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const item=k=>Q.find(q=>q.key===k).list.find(o=>o.v===sel[k]);
 const sentence=(u=s=>s)=>{const p=item('place'),w=item('who'),s=item('sit'),l=item('lv');
@@ -115,7 +115,7 @@ function step(i){
 function card(){
   clear();
   const p=item('place'),w=item('who'),s=item('sit'),l=item('lv');
-  const txt=sentence();
+  const txt=sentence().replace(' 있을 때, ',' 있을 때. ');   // 읽을 때는 두 문장으로 나눠 미리 만든 음성 파일을 쓴다
   DK.mount(root,`${DK.hbar(BRAND,true)}
   ${DK.steps(STEPS,4)}
   <div class="scard"><i class="stamp">완성</i><h2>나의 스트레스 카드</h2>

@@ -94,7 +94,7 @@ const md=(m,d)=>`${m}월 ${d}일`;
 
 const root=document.getElementById('app');
 let timers=[],score=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const defsHtml=()=>`<div class="defs">${['use','eat'].map(k=>`<div class="def ${k}"><b>${DEF[k].name}</b><span>${DEF[k].text}</span></div>`).join('')}</div>`;
 const head=(i,step)=>`${DK.hbar(BRAND,true)}${DK.seg(Q.length,i)}<span class="qn">${i+1} / ${Q.length} · ${Q[i].name}</span><div style="margin-top:12px">${DK.steps(STEPS,step)}</div>`;

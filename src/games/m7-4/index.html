@@ -87,7 +87,7 @@ const ORDER=['emo','eco','sex'];
 
 const root=document.getElementById('app');
 let qs=[],cur=0,answers=[],retry=false,wrongIds=[],timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const tg=t=>`<i class="tg ${t}">${TYPE[t]}</i>`;
 

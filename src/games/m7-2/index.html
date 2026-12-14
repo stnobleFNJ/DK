@@ -106,7 +106,7 @@ const Q=[
 
 const root=document.getElementById('app');
 let order=[],ans=[],timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const linkify=s=>DK.esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<span class="lnk">${u}</span>`);
 const plain=q=>q.msgs.join(' ').replace(/\[Web발신\]\s*/g,'').replace(/https?:\/\/\S+/g,'링크');

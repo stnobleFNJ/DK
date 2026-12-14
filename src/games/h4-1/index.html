@@ -70,7 +70,7 @@ const plain=t=>t.replace(/[‘’]/g,'');                      // 읽을 때 따
 
 const root=document.getElementById('app');
 let timers=[],done=new Set();
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 
 /* 여러 문장을 차례로 읽고, 문장마다 onEach(i)를 부른다 */
@@ -80,13 +80,9 @@ function speakSeq(list,onEach,onDone){
   const next=()=>{
     if(i>=list.length){onDone&&onDone();return}
     const k=i++;onEach&&onEach(k);
-    try{
-      const u=new SpeechSynthesisUtterance(list[k]);u.lang='ko-KR';u.rate=.9;
-      const v=speechSynthesis.getVoices().find(v=>/ko/i.test(v.lang));if(v)u.voice=v;
-      let ended=false;const go=()=>{if(ended)return;ended=true;later(next,900)};
-      u.onend=go;u.onerror=go;speechSynthesis.speak(u);
-      later(go,Math.max(2500,list[k].length*260));   // 소리가 안 나는 기기에서도 넘어가게
-    }catch(e){later(next,2500)}
+    let ended=false;const go=()=>{if(ended)return;ended=true;later(next,900)};
+    DK.speak(list[k],{onend:go});
+    later(go,Math.max(6000,list[k].length*350));   // 소리가 안 나는 기기에서도 넘어가게
   };
   next();
 }

@@ -89,7 +89,7 @@ const RETRY='다시 선택해 보세요!';               // 요청서 문구
 
 const root=document.getElementById('app');
 let timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const tl=(cls,state,lbl)=>`<span class="tl ${cls}" role="img" aria-label="${lbl}"><i class="r${state==='r'?' on':''}"></i><i class="y${state==='y'?' on':''}"></i><i class="g${state==='g'?' on':''}"></i></span>`;
 const lamps=(cur)=>`<div class="lamps" aria-label="${cur+1}번째 문제, 모두 ${Q.length}개">${Q.map((_,i)=>`<i class="${i<cur?'d':i===cur?'cur':''}">${i<cur?'✓':i+1}</i>`).join('')}</div>`;

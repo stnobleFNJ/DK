@@ -100,7 +100,7 @@ function result(){
     <p class="ok2">있어요 ${cnt('있어요')}개 · 없어요 ${cnt('없어요')}개 · 모르겠어요 ${cnt('모르겠어요')}개 — 모르는 것은 의사 선생님께 물어봐요.</p></div>
   <p class="vnote">고른 답은 이 화면에만 보이고, 어디에도 보내지 않아요.</p>
   <div class="acts two"><button class="btn sec" data-act="print">🖨 인쇄하기</button><button class="btn pri" data-act="again">↻ 다시 하기</button></div>${DK.DKU}`,{
-    home,again:()=>{ans={};home()},print:()=>{try{speechSynthesis.cancel()}catch(e){}window.print()}
+    home,again:()=>{ans={};home()},print:()=>{DK.hush();window.print()}
   });
   DK.done({count:D.length},{noText:true});
   DK.speak('나의 문진표가 완성됐어요! 모르는 것은 의사 선생님께 물어봐요.');

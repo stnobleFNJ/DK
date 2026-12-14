@@ -92,7 +92,7 @@ const WRONG='땡! 다시 찾아볼까요?';                        // 프로토�
 
 const root=document.getElementById('app');
 let level=LEVELS[0],list=[],timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const now=()=>{const d=new Date();return `${d.getHours()}:${DK.pad(d.getMinutes())}`};
 const sbar=()=>`<div class="sbar"><span>${now()}</span><span>📶 🔋</span></div>`;

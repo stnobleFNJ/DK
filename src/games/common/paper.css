@@ -128,7 +128,7 @@ img{display:block;max-width:100%}
 .t1{background:#b9543c}.t2{background:#3f6fa8}.t3{background:#4f7a3a}.t4{background:#c98a1c}
 
 /* ===== 하단 로고 · 도움말 ===== */
-.dku{margin:26px 0 4px;display:flex;justify-content:center}
+.dku{margin:26px 0 4px;display:flex;flex-direction:column;align-items:center}
 .dku img{width:118px;height:auto;opacity:.9}
 dialog{border:0;border-radius:24px;padding:26px 24px 22px;width:min(360px,calc(100% - 40px));background:var(--paper);color:var(--ink);font-family:var(--fb);box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(28,26,23,.5)}

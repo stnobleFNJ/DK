@@ -75,7 +75,7 @@ const OFF=[[-4,-6],[4,-6],[-4,6],[4,6]];
 
 const root=document.getElementById('app');
 let n=1,P=[],cur=0,order=0,timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const name=i=>n===1?'내가':`${i+1}번 사람이`;
 const tok=(i,cls='')=>`<i class="tok t${i+1} ${cls}" aria-hidden="true">${i+1}</i>`;

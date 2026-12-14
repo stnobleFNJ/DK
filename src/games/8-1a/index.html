@@ -66,7 +66,7 @@ const Q=[
 
 const root=document.getElementById('app');
 let qs=[],cur=0,first=[],timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const ro=w=>DK.bat(w)&&(w.charCodeAt(w.length-1)-0xAC00)%28!==8?'으로':'로';   // 받침(ㄹ 제외) 뒤 '으로'
 

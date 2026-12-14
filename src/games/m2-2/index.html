@@ -87,7 +87,7 @@ const KINDS=[{k:'an',n:'바늘 시계'},{k:'dig',n:'숫자 시계'},{k:'mix',n:'
 
 const root=document.getElementById('app');
 let cur=0,results=[],tries=0,timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const tStr=([h,m])=>`${h}:${DK.pad(m)}`;
 const tSay=([h,m])=>`${h}시${m?` ${m}분`:''}`;

@@ -90,10 +90,10 @@ const MUST='위급 상황에서는 꼭 119에 전화해요!';
 // 읽을 때: 119 → 일일구(백십구로 읽지 않게). 구급대원 말은 급하게(빠르고 높게) 읽는다.
 const tts=t=>t.replace(/119/g,'일일구').replace(/1, 1, 9/g,'일, 일, 구');
 const speak=(t,o)=>DK.speak(tts(t),o);
-const urgent=t=>speak(t.replace(/\. /g,'! ').replace(/\.$/,'!'),{rate:1.25,pitch:1.2});
+const urgent=t=>speak(t.replace(/\. /g,'! ').replace(/\.$/,'!'),{role:'u',rate:1.25,pitch:1.2});
 const root=document.getElementById('app');
 let timers=[],typed='';
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const now=()=>{const d=new Date();return `${d.getHours()}:${DK.pad(d.getMinutes())}`};
 const sbar=()=>`<div class="sbar"><span>${now()}</span><span>📶 🔋</span></div>`;

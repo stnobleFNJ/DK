@@ -101,7 +101,7 @@ const byId=id=>CARDS.find(c=>c.id===id);
 
 const root=document.getElementById('app');
 let G=null,hist=[],timer=null;
-const quiet=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const quiet=()=>{DK.hush()};
 const snap=()=>JSON.parse(JSON.stringify(G));
 
 /* 1라운드: 같은 서비스끼리 만나지 않게 짝 짓기(프로토타입과 같음) */

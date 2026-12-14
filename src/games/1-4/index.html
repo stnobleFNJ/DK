@@ -100,7 +100,7 @@ const touch=matchMedia('(hover: none)');
 
 const root=document.getElementById('app');
 let plan={},day=null,half=null,peek=null;   // plan['0-1'] = 프로그램 id (월요일 오후)
-const quiet=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const quiet=()=>{DK.hush()};
 const keys=()=>Object.keys(plan).sort();
 const slotName=k=>`${DAYS[k[0]][0]}요일 ${HALF[k[2]][0]}`;
 

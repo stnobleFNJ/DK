@@ -83,7 +83,7 @@ const root=document.getElementById('app');
 let pick={},pos={},cur=null,timers=[],dragEnd={k:null,t:0};
 const dragged=k=>performance.now()-dragEnd.t<400&&(!k||dragEnd.k===k);   // 끌기 직후 따라오는 click 무시
 const dragOver=k=>dragEnd={k,t:performance.now()};
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const reset=()=>{pick={};pos={};cur=null};
 

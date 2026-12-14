@@ -77,7 +77,7 @@ const card=(cls,img,text,k,on)=>`<button class="pc ${cls}${on?' on':''}" data-ac
 
 const root=document.getElementById('app');
 let ans=[],timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 
 function home(){

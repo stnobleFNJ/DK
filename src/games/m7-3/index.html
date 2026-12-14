@@ -190,24 +190,24 @@ function pick(role){
 }
 function ttsNote(){
   const n=$('tts');if(!n)return;
-  const no=!synth||!voices.length;
+  const no=(!synth||!voices.length)&&!DK.voice.has(S[0].cuts[0][0][1],'n');
   n.className='tts'+(no?' warn':'');
   n.textContent=no?'이 기기에는 한국어 목소리가 없어 소리 없이 넘어가요. 엣지(Edge)나 크롬에서 열면 소리가 나요.':'스페이스: 재생·멈춤 · ← →: 이전·다음 장면';
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function say(role,text){
   const rate=parseFloat(opt.rate),silentMs=Math.max(2200,text.length*190/rate);
-  if(!synth||!voices.length||!opt.sound)return wait(silentMs);
+  // 미리 만든 음성(사람마다 다른 목소리)이 먼저. 설정에서 기기 목소리를 고르면 그 목소리로 읽는다
+  const rec=!opt.voice&&DK.voice.has(text,role);
+  if(!opt.sound||(!rec&&(!synth||!voices.length)))return wait(silentMs);
   return new Promise(res=>{
-    const u=new SpeechSynthesisUtterance(text),{v,pitch}=pick(role);
-    if(v)u.voice=v;u.lang='ko-KR';u.rate=rate;u.pitch=pitch;
+    const {v,pitch}=pick(role);
     let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
     const t=setTimeout(fin,silentMs*2+4000);
-    u.onend=fin;u.onerror=fin;
-    synth.speak(u);
+    DK.speak(text,{role,rate,pitch,voice:rec?null:v,fileRate:rate/.9,onend:fin});
   });
 }
-const hush=()=>{tok++;playing=false;try{synth&&synth.cancel()}catch(e){}};
+const hush=()=>{tok++;playing=false;DK.hush()};
 
 /* ---- 처음 화면 ---- */
 function home(){
@@ -278,7 +278,7 @@ function render(){
 }
 function go(i){const was=playing;hush();ci=Math.max(0,Math.min(N-1,i));render();if(was)play()}
 async function play(){
-  const my=++tok;playing=true;try{synth&&synth.cancel()}catch(e){}
+  const my=++tok;playing=true;DK.hush()
   render();await wait(350);if(my!==tok)return;
   const ls=S[si].cuts[ci],items=[...$('lines').children];
   for(let i=0;i<ls.length;i++){
@@ -318,8 +318,9 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowLeft')go(ci-1);
 });
 document.addEventListener('fullscreenchange',()=>{const b=$('full');if(b)b.textContent=document.fullscreenElement?'작은 화면':'큰 화면'});
-addEventListener('pagehide',()=>{try{synth&&synth.cancel()}catch(e){}});
+addEventListener('pagehide',()=>{DK.hush()});
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices;setTimeout(loadVoices,800)}
+DK.voice.ready.then(ttsNote);
 home();
 </script>
 </body>

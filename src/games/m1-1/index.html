@@ -103,7 +103,7 @@ const item=(t,id)=>t.items.find(x=>x[0]===id);
 
 const root=document.getElementById('app');
 let picks=[[],[],[]];
-const quiet=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const quiet=()=>{DK.hush()};
 
 function home(){
   quiet();

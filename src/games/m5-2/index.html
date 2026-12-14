@@ -159,7 +159,7 @@ const TC=['#b9543c','#3f6fa8','#4f7a3a','#c98a1c'];
 const MIS=Object.keys(T).map(Number);
 const root=document.getElementById('app');
 let n=1,P=[],cur=0,timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tok=(i,cls='')=>`<i class="tok t${i+1} ${cls}" aria-hidden="true">${i+1}</i>`;

@@ -136,7 +136,7 @@ const actual=(q,e)=>({season:e.season,io:e.io,when:dayNight(e),like:e.likes.map(
 
 const root=document.getElementById('app');
 let sel={},cur=null,from='rec',say={},timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const ev=n=>EVENTS.find(e=>e.n===n);
 

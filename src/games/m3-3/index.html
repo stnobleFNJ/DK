@@ -93,7 +93,7 @@ const byId=id=>ITEMS.find(c=>c.id===id);
 
 const root=document.getElementById('app');
 let G=null,hist=[],timer=null;
-const quiet=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const quiet=()=>{DK.hush()};
 const snap=()=>JSON.parse(JSON.stringify(G));
 const pairUp=ids=>{const p=[];for(let i=0;i<ids.length;i+=2)p.push([ids[i],ids[i+1]]);return p};
 

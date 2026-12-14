@@ -126,7 +126,7 @@ const DONE='도움을 받아도, 결정은 내가 해요';
 
 const root=document.getElementById('app');
 let timers=[],score=0;
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const TOTAL=CUTS.length+3;   // 컷 7 + 질문 2 + 정리 1
 const STEPS=[];CUTS.forEach((_,i)=>{STEPS.push(['cut',i]);if(i===Q1.after)STEPS.push(['q1']);if(i===Q2.after)STEPS.push(['q2'])});STEPS.push(['end']);

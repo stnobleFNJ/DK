@@ -74,7 +74,7 @@ const RESULT={
 
 const root=document.getElementById('app');
 let sel={},timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const act=()=>ACTS.find(a=>a.v===sel.act);
 const sentence=()=>RESULT[[sel.who,sel.where,sel.how].join('|')];
@@ -133,7 +133,7 @@ function reveal(){
   const card=root.querySelector('#card');let flipped=false;
   card.onclick=()=>{
     if(flipped)return;flipped=true;               // 반복 클릭 무시
-    try{speechSynthesis.cancel()}catch(e){}
+    DK.hush()
     card.classList.remove('tapme');card.classList.add('flip');card.setAttribute('aria-label','나의 취향카드');
     root.querySelector('#guide').textContent='나의 취향카드예요!';
     later(()=>{

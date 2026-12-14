@@ -52,7 +52,7 @@ const show=d=>d.replace('(',' (');
 
 const root=document.getElementById('app');
 let timers=[],busy=false;
-const clear=()=>{timers.forEach(clearTimeout);timers=[];busy=false;try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];busy=false;DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const $=s=>root.querySelector(s);
 function zoom(i){const z=document.getElementById('zoom'),im=document.getElementById('zimg');im.src=PH[i].img;im.alt=PH[i].alt;z.showModal()}

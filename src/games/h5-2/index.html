@@ -80,7 +80,7 @@ const MINE_DEF={where:'추억의 장소',what:'즐거운 시간을 보냈어요'
 
 const root=document.getElementById('app');
 let sel={},feel='',story='',urls=[],timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const today=()=>{const d=new Date();return `${d.getFullYear()}.${DK.pad(d.getMonth()+1)}.${DK.pad(d.getDate())}`};
 const reset=()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls=[];sel={};feel='';story=''};
@@ -176,7 +176,7 @@ function card(){
   <p class="saved" id="saved" aria-live="polite"></p>
   <div class="acts four"><button class="btn sec" data-act="edit">✎ 고치기</button><button class="btn line" data-act="save">💾 카드 저장하기</button><button class="btn line" data-act="print">🖨 인쇄하기</button><button class="btn pri" data-act="fresh">＋ 새로 만들기</button></div>${DK.DKU}`,{
     home,edit:()=>step(0),fresh:()=>{reset();step(0)},
-    print:()=>{try{speechSynthesis.cancel()}catch(e){};window.print()},
+    print:()=>{DK.hush();window.print()},
     save:async b=>{
       b.disabled=true;
       try{await download(txt,st,date);root.querySelector('#saved').textContent='✓ 카드를 그림 파일로 내려받았어요.';DK.speak('카드를 저장했어요.')}

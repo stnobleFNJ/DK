@@ -82,7 +82,7 @@ const Q=[
 ];
 
 const root=document.getElementById('app'),E=DK.esc;
-const quiet=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const quiet=()=>{DK.hush()};
 // 고른 것: 보기를 고르면 {v}, 직접 쓰면 {v, own:true}
 let P;
 const fresh=()=>({theme:-1,act:null,place:null,who:null,time:null});

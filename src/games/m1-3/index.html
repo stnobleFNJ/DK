@@ -91,7 +91,7 @@ const NUM=['①','②','③','④'];
 
 const root=document.getElementById('app');
 let shown=0,pick=-1,tried=[],timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 
 const bubble=(m,isNew)=>`<div class="row${m.me?' me':''}${isNew?' new':''}"><div>${m.me?'':'<span class="nm">민호</span>'}<p class="bub">${DK.esc(m.text)}</p></div><span class="tm">${m.time}</span></div>`;

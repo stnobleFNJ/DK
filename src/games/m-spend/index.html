@@ -130,7 +130,7 @@ const prod=id=>PRODUCTS.find(p=>p.id===id);
 
 const root=document.getElementById('app');
 let cart={},answers={},current=null,bought=null,timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const used=()=>Object.entries(cart).reduce((s,[id,q])=>s+prod(+id).price*q,0);
 const count=()=>Object.values(cart).reduce((s,q)=>s+q,0);

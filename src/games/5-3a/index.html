@@ -55,7 +55,7 @@ const S5='내 마음을 잘 전달하려면 어떻게 말하면 좋을까요?';
 
 const root=document.getElementById('app');
 let sel={},draft={},timers=[];
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const freeImgs=()=>{Object.values(draft).forEach(d=>d.img&&URL.revokeObjectURL(d.img));draft={}};
 const reset=()=>{freeImgs();sel={}};

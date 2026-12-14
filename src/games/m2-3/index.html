@@ -74,7 +74,7 @@ const DOS=[
 const root=document.getElementById('app');
 const mine=new Set();
 let idx=0;
-const clear=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{DK.hush()};
 const dosHtml=()=>`<div class="todo">${DOS.map((d,i)=>`${i?'<div class="arrow" aria-hidden="true">▼</div>':''}<div class="do${d.urgent?' urgent':''}"><i class="st">${i+1}</i><span class="ic" aria-hidden="true">${d.ic}</span><div><b>${d.t}</b><span>${d.d}</span></div></div>`).join('')}</div>`;
 const dosSay='몸이 이상할 땐 이렇게 해요. '+DOS.map(d=>d.t+'. '+d.d).join(' ');
 const picked=()=>[...mine].sort((a,b)=>a-b).map(i=>CARDS[i].name);

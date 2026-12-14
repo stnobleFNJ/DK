@@ -105,7 +105,7 @@ const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.4-
 
 const root=document.getElementById('app');
 let order=[],round=0,scores={},hist=[],locked=false,timer=null,last=null;
-const quiet=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const quiet=()=>{DK.hush()};
 
 function home(){
   quiet();clearTimeout(timer);locked=false;

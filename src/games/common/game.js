@@ -9,14 +9,88 @@ const DK=(()=>{
   const bat=w=>{const c=w.charCodeAt(w.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0};
   const ieyo=w=>bat(w)?'이에요':'예요', eul=w=>bat(w)?'을':'를', wa=w=>bat(w)?'과':'와', iga=w=>bat(w)?'이':'가', eun=w=>bat(w)?'은':'는';
 
-  function speak(text,opt){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.9;Object.assign(u,opt||{});const v=s.getVoices().find(v=>/ko/i.test(v.lang));if(v)u.voice=v;s.speak(u)}catch(e){}}
+  /* 목소리(12/11): 문장마다 미리 만든 음성 파일(src/voice/a/*.mp3)이 있으면 그것을, 없으면(직접 쓴 글 등) 기기 음성을 쓴다.
+     파일 만들기는 tools/voice/. 문장을 고치면 열쇠(key)가 달라져 자동으로 기기 음성으로 읽으니, 다시 만들어 주면 된다.
+     speak(글,{role,rate,pitch,voice,fileRate,onend}) — role: ''=기본, 그 밖은 tools/voice/build_voice.py의 ROLES. rate·pitch·voice는 기기 음성용 */
+  const voice=(()=>{
+    const BASE=new URL('../../voice/',(document.currentScript&&document.currentScript.src)||location.href).href;
+    const m=location.pathname.match(/\/games\/([^/]+)\//);
+    const synth=window.speechSynthesis||null,A=new Audio();
+    let have=null,tok=0,cur=null,timer=0;
+    A.preload='auto';
+    const ready=m?fetch(BASE+m[1]+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(a=>{have=new Set(a)}).catch(()=>{have=new Set()}):Promise.resolve(have=new Set());
+
+    const clean=t=>String(t).replace(/<[^>]+>/g,' ').replace(/[“”"「」『』‘’'〈〉《》]/g,'').replace(/…/g,'.').replace(/\s*[·/]\s*/g,', ').replace(/[^가-힣ㄱ-ㅎㅏ-ㅣ0-9A-Za-z.,!?~%:()\-\s]/g,' ').replace(/([!?])[.]+/g,'$1').replace(/\.{2,}/g,'.').replace(/\s+([.,!?])/g,'$1').replace(/\s+/g,' ').trim();
+    const split=t=>clean(t).replace(/([.!?])\s+/g,'$1\n').split('\n').map(x=>x.trim().replace(/[.,]+$/,'')).filter(x=>/[가-힣0-9A-Za-z]/.test(x));
+    function key(x,role){  // cyrb53
+      const str=(role||'')+'|'+x;let h1=0xdeadbeef,h2=0x41c6ce57;
+      for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+      h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+      h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+      return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);
+    }
+    const url=k=>BASE+'a/'+k+'.mp3';
+    const has=(text,role)=>!!have&&split(text).every(x=>have.has(key(x,role)));
+
+    /* 기기 음성은 자연스러운 것부터: Edge Natural → Siri·향상된 음성 → Google → 유나 → 그 밖 → 옛 Windows 음성(Heami) */
+    const score=n=>/natural|neural/i.test(n)?(/sunhi|선히/i.test(n)?95:90):/siri|premium|enhanced|프리미엄|향상/i.test(n)?80:/google/i.test(n)?70:/online/i.test(n)?65:/yuna|유나/i.test(n)?60:/heami|desktop/i.test(n)?5:/eloquence|rocko|shelley|grandma|grandpa|eddy|flo|reed|sandy/i.test(n)?10:30;
+    const list=()=>synth?synth.getVoices().filter(v=>/^ko/i.test(v.lang)).sort((a,b)=>score(b.name)-score(a.name)):[];
+    if(synth)try{synth.getVoices();synth.addEventListener&&synth.addEventListener('voiceschanged',()=>{})}catch(e){}
+
+    function stop(){tok++;clearTimeout(timer);cur=null;try{A.onended=A.onerror=A.onplaying=null;A.pause()}catch(e){}try{synth&&synth.cancel()}catch(e){}}
+    function device(text,o,my,next){
+      let over=false;const go=()=>{if(over||my!==tok)return;over=true;clearTimeout(timer);next()};
+      timer=setTimeout(go,4000+text.length*350);   // 소리가 안 나는 기기에서도 넘어가게
+      if(!synth)return;
+      try{
+        const u=cur=new SpeechSynthesisUtterance(text),v=o.voice||list()[0];
+        u.lang='ko-KR';u.rate=o.rate||.9;u.pitch=o.pitch||1;if(v)u.voice=v;
+        u.onend=go;u.onerror=go;synth.speak(u);
+      }catch(e){}
+    }
+    function file(x,o,my,next){
+      let failed=false;const bad=()=>{if(failed||my!==tok)return;failed=true;A.onended=A.onerror=A.onplaying=null;A.pause();device(x,o,my,next)};
+      const end=()=>{if(failed||my!==tok)return;failed=true;A.onended=A.onerror=A.onplaying=null;clearTimeout(timer);timer=setTimeout(()=>my===tok&&next(),o.gap==null?220:o.gap)};
+      A.onended=end;A.onerror=bad;
+      clearTimeout(timer);timer=setTimeout(bad,6000);   // 인터넷이 느려 소리가 안 나오면 기기 음성으로
+      A.onplaying=()=>{if(failed||my!==tok)return;clearTimeout(timer);timer=setTimeout(end,((A.duration||20)/(o.fileRate||1))*1000+4000)};
+      A.src=url(key(x,o.role));A.defaultPlaybackRate=A.playbackRate=o.fileRate||1;
+      const p=A.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;bad()});
+    }
+    function speak(text,opt){
+      const o=opt||{};stop();const my=tok,parts=split(text);
+      if(window.__voiceLog)try{window.__voiceLog(String(text),o.role||'')}catch(e){}
+      const run=()=>{
+        if(my!==tok)return;
+        let i=0;const ok=x=>!o.voice&&have.has(key(x,o.role));
+        const next=()=>{
+          if(my!==tok)return;
+          if(i>=parts.length){if(o.onend)o.onend();return}
+          let x=parts[i++];
+          if(ok(x)){if(i<parts.length&&ok(parts[i]))fetch(url(key(parts[i],o.role))).catch(()=>{});file(x,o,my,next);return}  // 다음 문장은 미리 받아 둔다
+          while(i<parts.length&&!ok(parts[i]))x+='. '+parts[i++];
+          device(x,o,my,next);
+        };
+        next();
+      };
+      have?run():ready.then(run);
+    }
+    /* 휴대폰은 처음 누른 순간에 소리를 한 번 내 두어야, 나중에 저절로 나오는 소리도 들린다 */
+    document.addEventListener('click',()=>{
+      if(A.src)return;
+      try{A.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';const p=A.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+    },{capture:true,once:true});
+    addEventListener('pagehide',stop);
+    return {speak,stop,has,split,key,list,ready};
+  })();
+  const speak=voice.speak,hush=voice.stop;
 
   /* 이 기기에만 저장 */
   const store=prefix=>({get(k,d){try{const v=localStorage.getItem(prefix+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(prefix+k,JSON.stringify(v))}catch(e){}}});
 
   const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
   const LOGO='../common/dku-logo.png';
-  const DKU=`<footer class="dku"><img src="${LOGO}" alt="단국대학교"></footer>`;
+  const DKU=`<footer class="dku"><img src="${LOGO}" alt="단국대학교"><small style="display:block;margin-top:6px;font-size:11px;color:#8a8178">읽어 주는 목소리는 인공지능(AI)으로 만들었어요.</small></footer>`;
 
   /* 상단 바: 처음 화면에는 브랜드, 그 밖에는 ‹ 처음 버튼 (게이트에서 새 창으로 열리므로 목록 버튼은 두지 않는다) */
   const hbar=(brand,back)=>`<header class="hbar">${back?'<button class="hb" data-act="home" aria-label="처음으로">‹ 처음</button>':`<span class="brand"><i class="bm">${esc(brand.mark)}</i>${brand.html}</span>`}<span class="hr"><button class="help" data-act="help" aria-label="게임 방법 보기">?</button></span></header>`;
@@ -92,5 +166,5 @@ const DK=(()=>{
     for(const [act,fn] of Object.entries(handlers||{}))root.querySelectorAll(`[data-act="${act}"]`).forEach(b=>b.onclick=e=>fn(b,e));
   }
 
-  return {esc,pad,shuffle,bat,ieyo,eul,wa,iga,eun,speak,store,SPK,LOGO,DKU,hbar,steps,seg,sayBig,mount,done:track.done,screen:track.screen};
+  return {esc,pad,shuffle,bat,ieyo,eul,wa,iga,eun,speak,hush,voice,store,SPK,LOGO,DKU,hbar,steps,seg,sayBig,mount,done:track.done,screen:track.screen};
 })();

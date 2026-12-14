@@ -109,7 +109,7 @@ const plain=t=>t.replace(/→/g,', 그리고').replace(/[()]/g,' ');
 
 const root=document.getElementById('app');
 let timers=[],rec={};
-const clear=()=>{timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];DK.hush()};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const today=()=>{const d=new Date();return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
 
@@ -145,7 +145,7 @@ function order(){
       if(i!==n){
         miss++;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
         fb.hidden=false;fb.textContent=`${n+1}번째는 「${ORDER[i].t}」가 아니에요. 다시 골라 봐요.`;
-        DK.speak(`${ORDER[i].t}는 ${n+1}번째가 아니에요. 다시 골라 봐요.`);
+        DK.speak(`${ORDER[i].t}${DK.eun(ORDER[i].t)} ${n+1}번째가 아니에요. 다시 골라 봐요.`);
         if(miss>=2)root.querySelector(`.card[data-i="${n}"]`).classList.add('hint');
         return;
       }
@@ -223,7 +223,7 @@ function finish(){
     <ol class="ol">${ORDER.map((o,g)=>`<li><b>${g+1}</b><span><strong>${o.t}</strong><small>${ST.filter(s=>s.g===g).map(s=>{const e=(extra[s.k]||[]).filter(Boolean);return `✓ ${s.name.replace(/^나의 |은\?$|는\?$/g,'')}${e.length?` <span data-private>· ${e.join(' · ')}</span>`:''}`}).join('<br>')}</small></span></li>`).join('')}</ol>
   </div>
   <div class="acts two"><button class="btn sec" data-act="print">🖨 인쇄하기</button><button class="btn pri" data-act="again">↻ 다시 연습하기</button></div>${DK.DKU}`,{
-    home,again:()=>{rec={};order()},print:()=>{try{speechSynthesis.cancel()}catch(e){}window.print()}
+    home,again:()=>{rec={};order()},print:()=>{DK.hush();window.print()}
   });
   DK.done({stations:ST.length});
   later(()=>DK.speak(head+' 문진표 작성, 기본 검사, 혈액 소변 검사, 결과 확인 순서로 해요.'),300);

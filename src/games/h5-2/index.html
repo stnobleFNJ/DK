@@ -123,10 +123,13 @@ function step(i){
     pick:b=>{
       sel[s.key]={...s.opts.find(o=>o.v===b.dataset.v)};
       mark(b);root.querySelector('#mine').hidden=true;
-      DK.speak(b.dataset.v);later(go,700);
+      // 12/14 요청(한나래): 고른 말을 끝까지 읽은 뒤 넘어간다(전에는 0.7초 뒤 넘어가며 소리가 끊김)
+      timers.forEach(clearTimeout);timers=[];
+      DK.speak(b.dataset.v,{onend:()=>later(once,400)});later(once,5000);
     }
   });
   const go=()=>i<2?step(i+1):feelStep();
+  let moved=false;const once=()=>{if(!moved){moved=true;go()}};
   const mark=b=>{root.querySelectorAll('.pick').forEach(p=>p.classList.toggle('on',p===b));root.querySelector('[data-act=next]').disabled=false};
   const file=root.querySelector('#file'),name=root.querySelector('#mname');
   file.onchange=()=>{

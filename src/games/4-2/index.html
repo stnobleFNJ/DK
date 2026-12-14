@@ -109,10 +109,11 @@ function choose(i,back){
     home,
     prev:()=>back?place():i?choose(i-1):home(),
     next:()=>pick[t.k]&&go(),
-    pick:b=>{pick[t.k]=+b.dataset.d;root.querySelectorAll('.pick').forEach(p=>p.classList.toggle('on',p===b));root.querySelector('[data-act=next]').disabled=false;DK.speak(nameOf(t.k));later(go,800)}
+    pick:b=>{pick[t.k]=+b.dataset.d;root.querySelectorAll('.pick').forEach(p=>p.classList.toggle('on',p===b));root.querySelector('[data-act=next]').disabled=false;timers.forEach(clearTimeout);timers=[];DK.speak(nameOf(t.k),{onend:()=>later(once,400)});later(once,5000)}
   });
   if(!back&&i===0)DK.speak(q);
   function go(){back?place():i<TYPES.length-1?choose(i+1):place()}
+  let moved=false;const once=()=>{if(!moved){moved=true;go()}};   // 12/14: 고른 말을 끝까지 읽고 넘어감
 }
 
 /* ---- 방 그리기 ---- */

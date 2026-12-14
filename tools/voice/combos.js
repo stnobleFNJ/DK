@@ -25,7 +25,7 @@
 'm7-2':()=>Array.from({length:12},(_,i)=>`${i+1}번째 연락이에요.`),
 '1-1':()=>KEYS.flatMap(k=>DATA[k].map(x=>say1(k,x.name))).concat(DATA.people.flatMap(p=>[intro({people:{win:p.name}},''),...DATA.activity.map(a=>intro({people:{win:p.name},activity:{win:a.name}},''))]),DATA.food.map(x=>intro({food:{win:x.name}},'')),DATA.place.map(x=>intro({place:{win:x.name}},'')),DATA.activity.map(x=>intro({activity:{win:x.name}},''))),
 '1-2':()=>['5/18(월)','5/19(화)','5/21(목)','5/23(토)'].map(d=>read(d)+'.').concat(['괜찮아요, 다시 해 봐요!','맞아요!']),
-'5-3b':()=>CASES.flatMap((c,k)=>[`상황 ${k+1}. ${c.desc} 나는 어떤 기분인가요?`]).concat(['일번 사람 차례예요.','이번 사람 차례예요.','상황판을 돌려 보세요.']),
+'5-3b':()=>CASES.flatMap((c,k)=>[`상황 ${k+1}. ${c.desc} 나는 어떤 기분인가요?`,...c.feel.map((f,i)=>sayOf(c,i)),...c.feel.map(f=>'나는 '+f[0])]).concat(['일번 사람 차례예요.','이번 사람 차례예요.','상황판을 돌려 보세요.']),
 'm3-2':()=>PLACES.flatMap(p=>PEOPLE.map(w=>`나는 ${p.v}에서 ${w.v}${DK.wa(w.v)} 있을 때.`)).concat(SITS.flatMap(s=>LEVELS.map(l=>`${s.v} 마음이 ${l.w} 힘들어요.`))),
 'h5-2':()=>Q[0].opts.flatMap(w=>Q[2].opts.flatMap(h=>Q[1].opts.map(t=>`${w.at} ${h.v} ${t.v}.`))),
 'm7-4':()=>Array.from({length:8},(_,i)=>[`7문제 중 ${i}개 맞혔어요.`,`12문제 중 ${i}개 맞혔어요.`,`12문제 중 ${i+5}개 맞혔어요.`]).flat(),

@@ -40,7 +40,7 @@
 </head>
 <body>
 <div class="stage"><main class="app" id="app"></main></div>
-<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>시우의 상황 그림을 봐요.</li><li>시우가 가야 할 기관을 골라요.</li><li>5가지 상황을 모두 풀면 상황과 기관을 정리해 줘요.</li></ol><p>틀려도 괜찮아요. 다시 고르면 돼요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
+<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>건우의 상황 그림을 봐요.</li><li>건우가 가야 할 기관을 골라요.</li><li>5가지 상황을 모두 풀면 상황과 기관을 정리해 줘요.</li></ol><p>틀려도 괜찮아요. 다시 고르면 돼요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
 const BRAND={mark:'관',html:'어디로 <b>가야 할까요?</b>'};
@@ -57,11 +57,11 @@ const ORDER=['gov','post','bank','hosp','lib'];
 // 상황 그림 = 원본 '공공기관 알아보기' 5장(tools/gen_8_1a.py). 그림 이름에서 상황을 정했다.
 // 임시: 상황 문장과 정답 설명 문장은 자료에 없어 그림 이름을 바탕으로 만들었다.
 const Q=[
-  {img:'stomach',t:'시우가 갑자기 배가 아파요.',a:'hosp',why:'배가 아플 때는 병원에 가서 진료를 받아요.'},
-  {img:'transfer',t:'친구에게 돈을 보내야 하는데, 시우는 계좌가 없어요.',a:'bank',why:'계좌를 만들고 돈을 보내려면 은행에 가요.'},
-  {img:'book',t:'시우는 과제를 하려면 책이 필요해요.',a:'lib',why:'책이 필요할 때는 도서관에서 빌려요.'},
-  {img:'idcard',t:'영화관에서 신분증을 보여 달래요. 시우는 신분증이 없어요.',a:'gov',why:'신분증은 행정복지센터에서 만들어요.'},
-  {img:'parcel',t:'시우가 택배를 보내고 싶어요.',a:'post',why:'택배를 보낼 때는 우체국에 가요.'}
+  {img:'stomach',t:'건우가 갑자기 배가 아파요.',a:'hosp',why:'배가 아플 때는 병원에 가서 진료를 받아요.'},
+  {img:'transfer',t:'친구에게 돈을 보내야 하는데, 건우는 계좌가 없어요.',a:'bank',why:'계좌를 만들고 돈을 보내려면 은행에 가요.'},
+  {img:'book',t:'건우는 과제를 하려면 책이 필요해요.',a:'lib',why:'책이 필요할 때는 도서관에서 빌려요.'},
+  {img:'idcard',t:'영화관에서 신분증을 보여 달래요. 건우는 신분증이 없어요.',a:'gov',why:'신분증은 행정복지센터에서 만들어요.'},
+  {img:'parcel',t:'건우가 택배를 보내고 싶어요.',a:'post',why:'택배를 보낼 때는 우체국에 가요.'}
 ];
 
 const root=document.getElementById('app');
@@ -72,9 +72,9 @@ const ro=w=>DK.bat(w)&&(w.charCodeAt(w.length-1)-0xAC00)%28!==8?'으로':'로'; 
 
 function home(){
   clear();
-  const say='상황에 맞는 기관 선택하기. 시우에게 일이 생겼어요. 어디로 가야 할까요?';
+  const say='상황에 맞는 기관 선택하기. 건우에게 일이 생겼어요. 어디로 가야 할까요?';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Where should I go?</span><h1 class="h1">시우는<br><em>어디로 가야 할까요?</em></h1><p>시우의 5가지 상황을 보고, 가야 할 기관을 골라요.</p></section>
+  <section class="hero"><span class="eb">Where should I go?</span><h1 class="h1">건우는<br><em>어디로 가야 할까요?</em></h1><p>건우의 5가지 상황을 보고, 가야 할 기관을 골라요.</p></section>
   <div class="note"><i class="tp"></i><h3>우리 동네 기관</h3>
     <div class="places" style="margin-top:10px">${ORDER.map(k=>`<div class="place" style="--c:${P[k].c};box-shadow:none;border:1px solid var(--line)"><span class="em" style="height:64px;font-size:38px" aria-hidden="true">${P[k].e}</span><span class="sg" style="font-size:15px">${P[k].n}</span></div>`).join('')}</div></div>
   <div class="acts"><button class="btn pri" data-act="start">시작하기</button><button class="btn sec" data-say="${say}">🔊 듣기</button></div>${DK.DKU}`,{

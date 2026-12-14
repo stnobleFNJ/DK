@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>나의 취향카드 만들기</title>
+<title>나의 취향 카드 만들기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -38,11 +38,11 @@
 </head>
 <body>
 <div class="stage"><main class="app" id="app"></main></div>
-<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>누구와, 어디서, 어떻게 시간을 보내고 싶은지 하나씩 골라요.</li><li>좋아하는 활동을 하나 골라요.</li><li>나의 취향카드를 눌러 뒤집어 보세요.</li></ol><p>정답은 없어요. 모든 취향이 다 좋아요. ‹ 이전 버튼으로 다시 고를 수 있어요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
+<dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>누구와, 어디서, 어떻게 시간을 보내고 싶은지 하나씩 골라요.</li><li>좋아하는 활동을 하나 골라요.</li><li>나의 취향 카드를 눌러 뒤집어 보세요.</li></ol><p>정답은 없어요. 모든 취향이 다 좋아요. ‹ 이전 버튼으로 다시 고를 수 있어요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'취',html:'나의 <b>취향카드</b>'};
-const STEPS=['누구와','어디서','어떻게','활동','취향카드'];
+const BRAND={mark:'취',html:'나의 <b>취향 카드 만들기</b>'};
+const STEPS=['누구와','어디서','어떻게','활동','취향 카드'];
 // 1~3단계: 두 사진 중 하나 (요청서·hwpx 전7-1)
 const Q=[
   {key:'who',q:'누구와 시간을 보내고 싶나요?',opts:[{v:'혼자',img:'img/alone.jpg'},{v:'같이',img:'img/together.jpg'}]},
@@ -83,9 +83,9 @@ const dark=on=>root.classList.toggle('dark',on);
 function home(){
   clear();dark(false);sel={};
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Find my taste</span><h1 class="h1">나의 취향카드를<br><em>만나 보세요!</em></h1><p>내가 좋아하는 것을 하나씩 고르면, 나를 소개하는 카드가 나와요.</p></section>
+  <section class="hero"><span class="eb">Find my taste</span><h1 class="h1">나의 취향 카드를<br><em>만나 보세요!</em></h1><p>내가 좋아하는 것을 하나씩 고르면, 나를 소개하는 카드가 나와요.</p></section>
   ${DK.steps(STEPS,0)}
-  <div class="photo tilt-l"><i class="tp"></i><span class="cp"><img src="img/main.jpg" alt="뒤집힌 취향카드 세 장"></span><span class="ct">나를 알아가는 즐거운 시간<small>4번 고르면 카드가 완성돼요</small></span></div>
+  <div class="photo tilt-l"><i class="tp"></i><span class="cp"><img src="img/main.jpg" alt="뒤집힌 취향 카드 세 장"></span><span class="ct">나를 알아가는 즐거운 시간<small>4번 고르면 카드가 완성돼요</small></span></div>
   <div class="acts"><button class="btn pri" data-act="start">시작하기</button></div>${DK.DKU}`,{start:()=>step(0)});
 }
 
@@ -110,7 +110,7 @@ function acts(){
   <p class="q">하고 싶은 활동을 골라 보세요.</p><p class="qs">8가지 중 가장 해 보고 싶은 것 하나를 골라요.</p>
   <div class="picks acts8">${ACTS.map(o=>`<button class="pick photo${sel.act===o.v?' on':''}" data-act="pick" data-v="${o.v}" aria-label="${o.v} 고르기"><span class="cp"><img src="${o.img}" alt="${o.v}"></span><span class="ct">${o.v}</span></button>`).join('')}</div>
   <div id="say">${a?DK.sayBig(a.say):''}</div>
-  <div class="acts two"><button class="btn sec" data-act="prev">‹ 이전</button><button class="btn pri" data-act="card" ${a?'':'disabled'}>나의 취향카드 만나기</button></div>${DK.DKU}`,{
+  <div class="acts two"><button class="btn sec" data-act="prev">‹ 이전</button><button class="btn pri" data-act="card" ${a?'':'disabled'}>나의 취향 카드 만나기</button></div>${DK.DKU}`,{
     home,prev:()=>step(2),card:()=>sel.act&&reveal(),
     pick:b=>{sel.act=b.dataset.v;root.querySelectorAll('.pick').forEach(p=>p.classList.toggle('on',p===b));const t=act().say;root.querySelector('#say').innerHTML=DK.sayBig(t);root.querySelector('#say [data-say]').onclick=()=>DK.speak(t);root.querySelector('[data-act=card]').disabled=false;DK.speak(t);root.querySelector('#say').scrollIntoView({behavior:'smooth',block:'nearest'})}
   });
@@ -118,7 +118,7 @@ function acts(){
 
 function reveal(){
   clear();dark(true);
-  const a=act(),txt=sentence(),guide='나의 취향카드가 도착했어요! 카드를 눌러 보세요.';
+  const a=act(),txt=sentence(),guide='나의 취향 카드가 도착했어요! 카드를 눌러 보세요.';
   DK.mount(root,`${DK.hbar(BRAND,true)}
   <p class="guide" id="guide">${guide}</p>
   <div class="deck"><button class="card3d tapme" id="card" aria-label="카드 뒤집기">
@@ -134,8 +134,8 @@ function reveal(){
   card.onclick=()=>{
     if(flipped)return;flipped=true;               // 반복 클릭 무시
     DK.hush()
-    card.classList.remove('tapme');card.classList.add('flip');card.setAttribute('aria-label','나의 취향카드');
-    root.querySelector('#guide').textContent='나의 취향카드예요!';
+    card.classList.remove('tapme');card.classList.add('flip');card.setAttribute('aria-label','나의 취향 카드');
+    root.querySelector('#guide').textContent='나의 취향 카드예요!';
     later(()=>{
       root.querySelector('#fs').classList.add('open');
       const el=root.querySelector('#ftxt');let n=0;

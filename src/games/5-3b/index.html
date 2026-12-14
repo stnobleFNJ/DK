@@ -40,13 +40,15 @@
 <script src="../common/game.js"></script>
 <script>
 const BRAND={mark:'마',html:'내 마음 <b>전하기</b>'};
-// 상황 4가지 (최신 요청서·그림). desc·feel·say는 기획서에 문구가 없어 임시로 작성
+// 상황 4가지 (최신 요청서·그림). 12/14 요청(박신하): 예시문은 상황 + 기분 + 원하는 행동 순서, 고른 기분이 예시문에 들어감
+// feel: [단추 글자, 예시문에 들어갈 말]. say의 {f} 자리에 고른 기분이 들어감(처음에는 첫 번째 기분)
 const CASES=[
-  {t:'노크 없이 들어온 엄마',c:'#d9606f',desc:'내 방에서 공부하고 있는데, 엄마가 노크 없이 문을 열고 들어왔어요.',feel:['깜짝 놀라요','당황스러워요','기분 나빠요'],say:'엄마, 들어오기 전에 노크해 주세요. 갑자기 들어오면 깜짝 놀라요.'},
-  {t:'허락 없이 과자를 먹은 동생',c:'#d9932a',desc:'내가 먹으려고 둔 과자를 동생이 묻지도 않고 먹고 있어요.',feel:['속상해요','화나요','아쉬워요'],say:'내 과자를 먹고 싶으면 먼저 물어봐 줘. 말없이 먹으면 속상해.'},
-  {t:'내 새 옷을 입은 형',c:'#4f8f4a',desc:'내가 새로 산 옷을 형이 말없이 꺼내 입었어요. 나는 깜짝 놀랐어요.',feel:['깜짝 놀라요','속상해요','화나요'],say:'형, 그건 내가 새로 산 옷이야. 입고 싶으면 먼저 물어봐 줘.'},
-  {t:'쉬려는데 나가자는 엄마',c:'#3f6fa8',desc:'피곤해서 쉬려고 누웠는데, 엄마가 같이 나가자고 해요.',feel:['피곤해요','힘들어요','귀찮아요'],say:'엄마, 오늘은 너무 피곤해서 쉬고 싶어요. 다음에 같이 나가요.'}
+  {t:'노크 없이 들어온 엄마',c:'#d9606f',desc:'내 방에서 공부하고 있는데, 엄마가 노크 없이 문을 열고 들어왔어요.',feel:[['깜짝 놀라요','깜짝 놀라요'],['당황스러워요','당황스러워요'],['기분 나빠요','기분 나빠요']],say:'엄마, 제 방에 갑자기 들어오면 {f}. 앞으론 들어오기 전에 노크해 주세요.'},
+  {t:'허락 없이 과자를 먹은 동생',c:'#d9932a',desc:'내가 먹으려고 둔 과자를 동생이 묻지도 않고 먹고 있어요.',feel:[['속상해요','속상해'],['화나요','화나'],['아쉬워요','아쉬워']],say:'내가 먹으려고 둔 과자를 말없이 먹으면 {f}. 먹고 싶으면 먼저 물어봐 줘.'},
+  {t:'내 새 옷을 입은 형',c:'#4f8f4a',desc:'내가 새로 산 옷을 형이 말없이 꺼내 입었어요.',feel:[['속상해요','속상해'],['화나요','화나'],['기분 나빠요','기분 나빠']],say:'형, 내가 새로 산 옷을 말없이 꺼내 입으면 {f}. 내 옷을 입고 싶으면 먼저 물어봐 줘.'},
+  {t:'쉬려는데 나가자는 엄마',c:'#3f6fa8',desc:'피곤해서 쉬려고 누웠는데, 엄마가 같이 나가자고 해요.',feel:[['피곤해요','피곤해요'],['힘들어요','힘들어요'],['쉬고 싶어요','쉬고 싶어요']],say:'엄마, 오늘은 {f}. 다음에 같이 나가요.'}
 ];
+const sayOf=(c,i)=>c.say.replace('{f}',c.feel[i][1]);
 const TURNS=3;   // 한 사람 3칸, 모두 6칸 (교재 2인 진행판)
 
 const root=document.getElementById('app');
@@ -117,12 +119,14 @@ function show(k){
   const c=CASES[k],box=root.querySelector('#res');
   box.innerHTML=`<div class="win" style="--c:${c.c}"><i class="tp"></i><span class="wp"><img src="img/case${k+1}.jpg" alt="${c.t}"></span><div class="wc"><span class="tag">상황 ${k+1}</span><h2>${c.t}</h2><p>${c.desc}</p></div></div>
   <p class="q">나는 어떤 기분인가요?</p><p class="qs">그림 속 ‘나’의 기분을 소리 내어 말해 보세요. 정답은 없어요.</p>
-  <div class="feel">${c.feel.map(f=>`<button data-act="feel" data-v="${f}">${f}</button>`).join('')}</div>
+  <div class="feel">${c.feel.map((f,i)=>`<button data-act="feel" data-v="${f[0]}" data-i="${i}">${f[0]}</button>`).join('')}</div>
   <p class="q">어떻게 말하면 좋을까요?</p><p class="qs">따라 말해 보거나, 나만의 말로 바꿔 말해 보세요.</p>
-  ${DK.sayBig(c.say)}<p class="tmp">말하기 예시</p>
+  <div id="sb">${DK.sayBig(sayOf(c,0))}</div><p class="tmp">말하기 예시</p>
   <div class="acts"><button class="btn pri" data-act="said">말했어요 ✓</button><div class="acts two" style="margin:0"><button class="btn sec" data-act="again">↻ 다시 돌리기</button><button class="btn line" data-act="reset">처음부터 다시하기</button></div></div>`;
   bind(box,{
-    feel:b=>{box.querySelectorAll('.feel button').forEach(x=>x.classList.toggle('on',x===b));DK.speak('나는 '+b.dataset.v)},
+    feel:b=>{box.querySelectorAll('.feel button').forEach(x=>x.classList.toggle('on',x===b));
+      const sb=box.querySelector('#sb');sb.innerHTML=DK.sayBig(sayOf(c,+b.dataset.i));sb.querySelector('[data-say]').onclick=e=>DK.speak(e.currentTarget.dataset.say);
+      DK.speak('나는 '+b.dataset.v)},
     said:()=>{done[who()].push(k);done[0].length+done[1].length>=TURNS*2?finish():play()},
     again:()=>{window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});spin()},
     reset:home

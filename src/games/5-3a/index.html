@@ -40,7 +40,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>어머니가 건우 씨의 무엇을 보았는지 골라요.</li><li>건우 씨의 기분을 골라요.</li><li>건우 씨가 어떻게 했을지 골라요.</li><li>‘이야기 보기’를 눌러 건우 씨의 이야기 5장을 읽어요.</li></ol><p>기분에는 정답이 없어요. 고르고 싶은 것이 없으면 ‘직접 입력’에 써 보세요. 사진도 올릴 수 있어요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'이',html:'건우 씨의 <b>이야기</b>'};
+const BRAND={mark:'이',html:'건우 씨의 <b>이야기 완성하기</b>'};
 const STEPS=['물건','기분','행동','이야기'];
 // 선택 3단계 — hwpx(전5-3 도입) 기획 문구. s = 이야기에 들어갈 문장
 const Q=[
@@ -122,7 +122,7 @@ function step(i){
       const o=s.opts.find(o=>o.id===b.dataset.id);sel[s.key]=o;etc=false;
       root.querySelectorAll('.pick').forEach(p=>p.classList.toggle('on',p===b));
       root.querySelector('#etcbox').hidden=true;nextBtn.disabled=false;
-      DK.speak(o.v);later(go,650);
+      timers.forEach(clearTimeout);timers=[];DK.speak(o.v,{onend:()=>later(once,400)});later(once,5000);
     },
     etc:b=>{
       clear();etc=true;delete sel[s.key];
@@ -132,6 +132,7 @@ function step(i){
     }
   });
   const go=()=>i<2?step(i+1):review();
+  let moved=false;const once=()=>{if(!moved){moved=true;go()}};   // 12/14: 고른 말을 끝까지 읽고 넘어감
   const nextBtn=root.querySelector('[data-act=next]'),inp=root.querySelector('#etcin');
   if(etc)nextBtn.disabled=!clean(d.text);
   inp.oninput=()=>{d.text=inp.value;nextBtn.disabled=!clean(d.text)};

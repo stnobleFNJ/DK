@@ -100,7 +100,7 @@ function home(){
   const last=store.get('last',null);
   const intro='생활 속에서 나에게 맞는 도움을 골라 보세요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Help that fits me</span><h1 class="h1">나에게 맞는<br><em>도움 고르기</em></h1><p>8가지 생활을 보고, 나에게 필요한 도움을 골라요. 다 고르면 [내가 고른 도움] 목록이 나와요.</p></section>
+  <section class="hero"><span class="eb">Help that fits me</span><h1 class="h1">나에게 필요한 도움을<br><em>골라요!</em></h1><p>8가지 생활을 보고, 나에게 필요한 도움을 골라요. 다 고르면 [내가 고른 도움] 목록이 나와요.</p></section>
   <div class="tgrid">${T.map((t,i)=>`<div class="photo ${i%2?'tilt-r':'tilt-l'}">${i<2?'<i class="tp"></i>':''}<span class="cp"><img src="img/${t.k}.jpg" alt="${t.name} 도움 그림 4장"></span><span class="ct">${i+1}. ${t.name}</span></div>`).join('')}</div>
   <div class="acts"><button class="btn pri" data-act="start">시작하기</button><button class="btn sec" data-say="${intro}">🔊 듣기</button></div>
   ${last?`<div class="again"><span>지난번에 고른 도움이 있어요.<br><small style="color:var(--muted)">${DK.esc(last.date)}</small></span><button class="btn line" data-act="last" style="padding:10px 12px">보기</button></div>`:''}

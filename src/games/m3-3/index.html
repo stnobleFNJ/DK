@@ -64,7 +64,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 골라요!</h2><ol><li>위·아래 사진 2장 중에서 <b>지금의 나에게 더 잘 맞는 방법</b>을 눌러요.</li><li>16강 → 8강 → 4강 → 결승, 모두 15번 골라요.</li><li>마지막에 <b>나만의 스트레스 해소법</b>이 나와요.</li></ol><p>정답은 없어요. ↶ 버튼으로 이전 선택으로 돌아갈 수 있어요. 마음이 바뀌면 다시 해도 괜찮아요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'편',html:'스트레스 해소법 <b>월드컵</b>'};
+const BRAND={mark:'편',html:'나의 스트레스 <b>해소법 월드컵</b>'};
 // 해소법 16개 — 이름·설명은 프로토타입 「중기 온라인 프로토타입/m3-3.html」 그대로, 사진은 실제 사진 16장
 // (09 bath 사진은 욕조·목욕 가운이라 이름을 '샤워하기' → '목욕·샤워하기'로 넓혔다. 04 puzzle 사진은 '좋아하는 취미 하기')
 const ITEMS=[
@@ -112,7 +112,7 @@ function advance(){
 function home(){
   quiet();clearTimeout(timer);
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Stress relief world cup</span><h1 class="h1">나의 스트레스<br><em>해소법 월드컵</em></h1>
+  <section class="hero"><span class="eb">Stress relief world cup</span><h1 class="h1">나에게 맞는 스트레스 해소법을<br><em>골라요.</em></h1>
   <p>두 가지 방법 중 <b>지금의 나에게 더 잘 맞는 것</b>을 골라요.<br>정답은 없어요. 내 마음이 편해지는 방법을 찾아봐요.</p></section>
   <div class="photo tilt-l"><i class="tp"></i><span class="cp"><img src="img/listening-to-music.jpg" alt="헤드폰으로 음악을 들으며 쉬는 모습" style="object-position:50% 35%"></span><span class="ct">해소법 16가지<small>16강 → 8강 → 4강 → 결승, 모두 15번 골라요</small></span></div>
   <section class="note"><i class="tp"></i><h3>이렇게 해요</h3><ol><li>마음에 드는 방법을 하나 눌러요.</li><li>모두 고르면 나만의 방법이 나와요.</li><li>마음이 바뀌면 다시 해도 괜찮아요.</li></ol></section>

@@ -57,7 +57,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>즐거웠던 추억을 떠올려요.</li><li>어디였는지, 무엇을 했는지, 누구와 함께 했는지 그림을 골라요. ‘내 사진 추가’로 내 사진을 넣어도 돼요.</li><li>그때 마음을 골라요.</li><li>나의 추억 카드를 저장하거나 인쇄해요.</li></ol><p>내 사진은 이 화면에서만 보여요. 어디로도 보내지 않아요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'추',html:'나의 <b>추억 카드</b>'};
+const BRAND={mark:'추',html:'나의 <b>추억 카드 만들기</b>'};
 const STEPS=['어디','무엇','누구와','마음','카드'];
 // 질문·보기 = 요청서 문구. 그림 = 「후 5-3」 폴더의 진짜 그림(tools/gen_h5_2.py). 요청서 차시는 후5-2.
 // at = 카드 문장에 들어갈 꼴
@@ -101,7 +101,7 @@ function home(){
   clear();reset();
   const say='즐거웠던 추억을 떠올리며 나의 추억 카드를 만들어 봐요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">My memory card</span><h1 class="h1">나의 추억 카드<br><em>만들기</em></h1><p>즐거웠던 날을 떠올려요. 어디서, 무엇을, 누구와 했는지 고르면 추억 카드가 만들어져요.</p></section>
+  <section class="hero"><span class="eb">My memory card</span><h1 class="h1">나의 추억 카드를<br><em>만들어요!</em></h1><p>즐거웠던 날을 떠올려요. 어디서, 무엇을, 누구와 했는지 고르면 추억 카드가 만들어져요.</p></section>
   ${DK.steps(STEPS,0)}
   <div class="picks two" style="pointer-events:none">${['what-walk','who-family'].map((k,i)=>`<div class="photo ${i?'tilt-r':'tilt-l'}"><i class="tp"></i><span class="cp" style="aspect-ratio:1"><img src="img/${k}.jpg" alt=""></span></div>`).join('')}</div>
   <div class="acts"><button class="btn pri" data-act="start">시작하기</button><button class="btn sec" data-say="${say}">🔊 듣기</button></div>${DK.DKU}`,{start:()=>step(0)});

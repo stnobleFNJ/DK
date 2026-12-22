@@ -108,7 +108,7 @@ const quiet=()=>{DK.hush()};
 function home(){
   quiet();
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">My life, my choice</span><h1 class="h1">나의 생활,<br><em>나의 선택</em></h1>
+  <section class="hero"><span class="eb">My life, my choice</span><h1 class="h1">생활에 필요한 것을<br><em>선택해 볼까요?</em></h1>
   <p>생활에 필요한 것을 내가 직접 골라 봐요.<br>주제는 3개, 주제마다 <b>5개까지</b> 고를 수 있어요.</p></section>
   <div class="notice"><span aria-hidden="true">💬</span><div><b>사람마다 필요한 것이 달라요.</b>그래서 선택도 서로 다를 수 있어요. 정답은 없어요.</div></div>
   <div class="topics">${TOPICS.map((t,i)=>`<div class="photo topic ${i%2?'tilt-r':'tilt-l'}"><i class="tp"></i><span class="cp"><img src="${img(t,t.items[i===0?1:0][0])}" alt=""></span><span class="ct">${i+1}. ${t.tab}<small>${t.question}</small></span></div>`).join('')}</div>

@@ -124,7 +124,7 @@ function home(){
   clear();
   const say='위험한 연락을 구분해 봅시다.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Phishing or not</span><h1 class="h1">위험한 연락을<br><em>구분해 봅시다!</em></h1><p>휴대폰에 온 문자와 메시지를 읽어 보세요. 속이는 연락(피싱)이면 X, 괜찮은 연락이면 O를 눌러요.</p></section>
+  <section class="hero"><span class="eb">Phishing or not</span><h1 class="h1">위험한 연락을<br><em>구분해 보세요.</em></h1><p>휴대폰에 온 문자와 메시지를 읽어 보세요. 속이는 연락(피싱)이면 X, 괜찮은 연락이면 O를 눌러요.</p></section>
   <div class="ox" aria-hidden="true" style="pointer-events:none"><button class="o"><span class="sym">O</span><span class="lb">괜찮아요<small>피싱이 아니에요</small></span></button><button class="x"><span class="sym">X</span><span class="lb">위험해요<small>피싱이에요</small></span></button></div>
   <div class="acts"><button class="btn pri" data-act="start">시작하기 (10문제)</button><button class="btn sec" data-say="${say} 피싱이면 엑스, 피싱이 아니면 오를 눌러요.">🔊 듣기</button></div>${DK.DKU}`,{start:newGame});
 }

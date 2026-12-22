@@ -67,7 +67,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>빨간불 행동을 봐요. 건강에 좋지 않은 행동이에요.</li><li>사진 3장 중에서 알맞은 초록불 행동을 골라요.</li><li>알맞은 행동을 골라야 다음으로 넘어가요.</li><li>5번 모두 바꾸면 건강 마스터가 돼요.</li></ol><p>틀려도 괜찮아요. 다시 고르면 돼요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'건',html:'건강 <b>신호등</b>'};
+const BRAND={mark:'건',html:'건강 빨간불을 <b>초록불로 바꾸기</b>'};
 // 문장·정답·사진 = 「사진 적용시 참고 사항」(전3-1) 그대로. 사진은 tools/gen_3_1.py로 만든 실제 사진.
 // 원본 파일 이름의 '(정답)' 표시는 ok:1로만 쓰고 화면에는 보이지 않는다. say는 소리로 읽을 때만 쓰는 문장.
 const Q=[

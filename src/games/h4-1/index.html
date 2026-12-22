@@ -53,7 +53,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>위급 신호 4가지를 하나씩 봐요.</li><li>사진을 보고, 소리를 들으며 네 단계를 행동으로 따라 해요.</li><li>따라 했으면 ‘따라 했어요’를 눌러요.</li></ol><p>천천히 따라 해도 괜찮아요. 🔊를 누르면 다시 들을 수 있어요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'위',html:'위급 신호 <b>따라 하기</b>'};
+const BRAND={mark:'위',html:'몸이 보내는 <b>위급 신호 알아보기</b>'};
 // 증상 4가지와 단계 동작 문구 = 요청서 문구 그대로.
 // 사진: face·chest = 「후 4-3」 폴더, arm·leg = 11/25 요청서(tools/gen_1125.py), 단계 사진 16장(<증상>-1~4.jpg) = 11/29 요청 폴더(tools/gen_1130.py).
 const S=[
@@ -90,7 +90,7 @@ function speakSeq(list,onEach,onDone){
 function home(){
   clear();done=new Set();
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Emergency signs</span><h1 class="h1">몸이 보내는<br><em>위급 신호 알아보기</em></h1><p>${SUBT}</p></section>
+  <section class="hero"><span class="eb">Emergency signs</span><h1 class="h1">몸이 보내는 위급 신호를<br><em>몸으로 알아볼까요?</em></h1><p>${SUBT}</p></section>
   <div class="sgrid">${S.map((s,i)=>`<div class="photo ${i%2?'tilt-r':'tilt-l'}">${i<2?'<i class="tp"></i>':''}<span class="cp"><img src="${simg(s)}" alt=""></span><span class="ct">${s.name}</span></div>`).join('')}</div>
   <div class="acts"><button class="btn pri" data-act="start">시작하기</button><button class="btn sec" data-say="${TITLE}. ${SUBT}">🔊 듣기</button></div>${DK.DKU}`,{start:()=>sym(0)});
 }

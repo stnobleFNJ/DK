@@ -71,7 +71,8 @@ def main():
         import glob, os, site
         for d in glob.glob(site.getsitepackages()[-1] + '/nvidia/*/bin'): os.add_dll_directory(d); os.environ['PATH'] = d + ';' + os.environ['PATH']
         from faster_whisper import WhisperModel
-        try: asr = WhisperModel('small', device='cuda', compute_type='int8_float16')
+        try:   # GPU가 실제로 도는지 한 번 시험(라이브러리가 없으면 쓸 때 실패한다) → 안 되면 CPU
+            asr = WhisperModel('small', device='cuda', compute_type='int8_float16'); list(asr.transcribe(np.zeros(16000, np.float32), language='ko')[0])
         except Exception: asr = WhisperModel('small', device='cpu', compute_type='int8')
     A.mkdir(parents=True, exist_ok=True); cf = HERE / 'check.json'; chk = json.loads(cf.read_text(encoding='utf-8')) if cf.exists() else {}
     def synth(k, t, r, take):

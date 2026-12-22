@@ -24,7 +24,8 @@ img{display:block;max-width:100%}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;font:800 17px var(--fb);letter-spacing:-.03em;color:var(--ink)}
 .brand b{font-weight:900}
-.bm{width:28px;height:28px;border-radius:var(--bmr);background:var(--ac);color:var(--on);display:grid;place-items:center;font:900 16px var(--fb);font-style:normal;transform:rotate(var(--bmrot))}
+.brand .bt{min-width:0;line-height:1.3}   /* 긴 제목은 글줄처럼 이어서 줄바꿈 */
+.bm{flex:none;width:28px;height:28px;border-radius:var(--bmr);background:var(--ac);color:var(--on);display:grid;place-items:center;font:900 16px var(--fb);font-style:normal;transform:rotate(var(--bmrot))}
 .hb{font:700 15px var(--fb);color:var(--ink);padding:4px 0}
 .hr{display:flex;align-items:center;gap:8px}
 .help{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--muted);background:var(--paper)}
@@ -130,6 +131,7 @@ img{display:block;max-width:100%}
 /* ===== 하단 로고 · 도움말 ===== */
 .dku{margin:26px 0 4px;display:flex;flex-direction:column;align-items:center}
 .dku img{width:118px;height:auto;opacity:.9}
+.dku img.ci{width:min(260px,80%);margin-bottom:10px;opacity:1}
 dialog{border:0;border-radius:24px;padding:26px 24px 22px;width:min(360px,calc(100% - 40px));background:var(--paper);color:var(--ink);font-family:var(--fb);box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(28,26,23,.5)}
 dialog h2{margin:0 0 10px;font:var(--hw) 26px var(--fh)}

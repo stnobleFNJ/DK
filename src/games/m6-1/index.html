@@ -66,7 +66,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 골라요!</h2><ol><li>위·아래 사진 2장 중에서 <b>나에게 더 필요한 도움</b>을 눌러요.</li><li>모두 13번 골라요.</li><li>마지막에 나에게 필요한 서비스 1~7순위가 나와요.</li><li>나온 순위는 교재에 적어요.</li></ol><p>정답은 없어요. ↶ 버튼으로 이전 선택으로 돌아갈 수 있어요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'도',html:'필요한 <b>서비스</b>'};
+const BRAND={mark:'도',html:'나에게 필요한 <b>서비스 이상형 월드컵</b>'};
 // 서비스 7개 · 설명 14개 — 프로토타입 「중6-1 서비스 이상형월드컵.html」 그대로(그림은 실제 그림 14장)
 const SERVICES={
   sports:  {name:'장애인 스포츠 강좌 이용권'},
@@ -146,7 +146,7 @@ function ranking(){
 function home(){
   quiet();clearTimeout(timer);
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Service world cup</span><h1 class="h1">나에게 필요한<br><em>서비스 이상형 월드컵</em></h1>
+  <section class="hero"><span class="eb">Service world cup</span><h1 class="h1">나에게 더 필요한 도움을<br><em>골라 볼까요?</em></h1>
   <p>사진 2장 중에서 <b>나에게 더 필요한 도움</b> 하나를 골라요.<br>계속 고르면 마지막에 <b>나에게 필요한 서비스 1~7순위</b>가 나와요.<br>나온 순위는 교재에 적어요.</p></section>
   <div class="photo tilt-l"><i class="tp"></i><span class="cp"><img src="img/plan-1.jpg" alt="담당자와 함께 나에게 맞는 도움을 찾는 모습"></span><span class="ct">서비스 7가지 · 설명 14장<small>모두 13번 골라요</small></span></div>
   <div class="svcs" aria-label="서비스 7가지">${Object.values(SERVICES).map(s=>`<span>${s.name}</span>`).join('')}</div>

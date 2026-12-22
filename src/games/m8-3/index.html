@@ -128,7 +128,7 @@ function home(){
   clear();
   const say='생활 뉴스, 참지 마세요. 몸이 아프고 불편한데 참으면 어떤 일이 생길까요? 뉴스를 보고 함께 생각해 봐요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Breaking news</span><h1 class="h1">생활 뉴스:<br><em>참지 마세요</em></h1><p>몸이 아프고 불편한데 참으면 어떤 일이 생길까요? 뉴스를 보고 함께 생각해 봐요.</p></section>
+  <section class="hero"><span class="eb">Breaking news</span><h1 class="h1">아프고 불편할 때,<br><em>어떻게 해야 할까요?</em></h1><p>몸이 아프고 불편한데 참으면 어떤 일이 생길까요? 뉴스를 보고 함께 생각해 봐요.</p></section>
   ${tv(SCENES[0])}
   <div class="acts"><button class="btn pri" data-act="start">▶ 뉴스 보기</button><button class="btn sec" data-say="${say}">🔊 듣기</button></div>
   <p class="fake">이 뉴스는 수업을 위해 만든 가상 뉴스예요. 사진 속 인물과 이야기는 실제 사람이 아니에요.</p>${DK.DKU}`,{start:()=>{picked=new Set();quizOk=false;news(0,0)}});

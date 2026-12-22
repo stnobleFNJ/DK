@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>나의 건강계산기</title>
+<title>나의 건강 계산기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>내 키(cm)와 몸무게(kg)를 적어요. <b>−</b>, <b>+</b> 버튼으로 바꿀 수도 있어요.</li><li><b>계산하기</b>를 누르면 체질량지수와 4단계 결과가 나와요.</li><li>결과는 날짜와 함께 기록에 남아요.</li></ol><p>기록은 이 기기에만 저장되고, 어디에도 보내지 않아요. 기록 지우기로 모두 지울 수 있어요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'건',html:'나의 <b>건강계산기</b>'};
+const BRAND={mark:'건',html:'나의 <b>건강 계산기</b>'};
 // 체질량지수 4단계 — 대한비만학회 기준(18.5 미만 / 18.5~22.9 / 23~24.9 / 25 이상)
 // head: 12/14 요청(김익수)으로 학습 교재 문구와 맞춤.
 // tip은 원본 그림(중8_2체질량지수) 아래에 적힌 문구를 쉽게 풀었다.
@@ -82,9 +82,9 @@ const recs=()=>store.get('records',[]);
 function home(){
   clear();
   const n=recs().length;
-  const say='나의 건강계산기. 키와 몸무게를 적으면 체질량지수로 내 몸무게가 알맞은지 알려 줘요.';
+  const say='나의 건강 계산기. 키와 몸무게를 적으면 체질량지수로 내 몸무게가 알맞은지 알려 줘요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">My health calculator</span><h1 class="h1">나의<br><em>건강계산기</em></h1><p>키와 몸무게를 적으면, 체질량지수로 내 몸무게가 알맞은지 알려 줘요.</p></section>
+  <section class="hero"><span class="eb">My health calculator</span><h1 class="h1">내 키와 몸무게로<br><em>건강을 알아볼까요?</em></h1><p>키와 몸무게를 적으면, 체질량지수로 내 몸무게가 알맞은지 알려 줘요.</p></section>
   <div class="photo tilt-l"><i class="tp"></i><span class="cp"><img src="img/bmi-2.jpg" alt="체중계에 올라선 발" style="object-position:50% 25%"></span><span class="ct">체질량지수(BMI)<small>키와 몸무게로 알아보는 건강 숫자예요</small></span></div>
   <div class="acts"><button class="btn pri" data-act="start">계산하러 가기</button><button class="btn line" data-act="list">📋 나의 기록 보기${n?` (${n})`:''}</button><button class="btn sec" data-say="${say}">🔊 듣기</button></div>${DK.DKU}`,{
     start:input,list

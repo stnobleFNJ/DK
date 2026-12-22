@@ -81,7 +81,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>건강검진 카드 4장을 순서대로 눌러 순서를 만들어요.</li><li>그림을 보며 검사를 하나씩 연습해요. 다 했으면 ‘했어요’를 눌러요.</li><li>키·몸무게, 시력, 청력, 혈압은 적어 두어도 되고, 건너뛰어도 돼요.</li><li>마지막에 [나만의 건강검진 순서]가 완성돼요.</li></ol><p>내 속도로, 하나씩 연습해요. 🔊를 누르면 다시 들을 수 있어요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'✚',html:'건강검진 <b>연습실</b>'};
+const BRAND={mark:'✚',html:'나만의 <b>건강검진 순서</b>'};
 const STEPS=['순서 만들기','그림으로 연습','완성'];
 // 사진 = data/건강검진게임_삽입이미지(웹앱 「나만의 건강검진 순서」의 그림, tools/gen_m_check.py). 번호.jpg = 개별이미지 번호.
 // 문구 = 같은 폴더 원본/workbook-38~40(교재 38~40쪽) 그대로. 진행(순서 만들기 → 그림으로 연습 → 완성)은 웹앱 첫 화면을 따랐다.
@@ -117,7 +117,7 @@ function home(){
   clear();rec={};
   const intro='나만의 건강검진 순서. 병원에 갔어요. 건강검진 순서를 만들고, 그림을 보며 하나씩 연습해요. 내 속도로, 하나씩 연습해요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Health check-up</span><h1 class="h1">나만의<br><em>건강검진 순서</em></h1><p>병원에 갔어요. 건강검진 순서를 만들고, 그림을 보며 하나씩 연습해요.</p></section>
+  <section class="hero"><span class="eb">Health check-up</span><h1 class="h1">나만의 건강검진 순서를<br><em>만들고 연습해 봐요!</em></h1><p>병원에 갔어요. 건강검진 순서를 만들고, 그림을 보며 하나씩 연습해요.</p></section>
   ${DK.steps(STEPS,0)}
   <div class="qgrid">${['아프지 않아도 건강검진이 필요할까요?','건강검진은 어떤 것을 확인할까요?','우리 몸이 건강한지 확인하는 검사예요.'].map((t,i)=>`<figure><img src="img/q${i+1}.jpg" alt=""><figcaption>${t}</figcaption></figure>`).join('')}</div>
   <p class="pace">내 속도로, 하나씩 연습해요.</p>

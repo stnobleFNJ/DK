@@ -59,7 +59,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>오늘 갈 기관을 봐요.</li><li>그 기관에 갈 때 필요한 물건을 눌러 가방에 담아요.</li><li>필요한 물건을 모두 담으면 다음 기관으로 가요.</li></ol><p>필요 없는 물건을 누르면 알려 줘요. 다시 고르면 돼요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'가',html:'무엇을 <b>챙겨야 할까요?</b>'};
+const BRAND={mark:'가',html:'기관 이용 시 <b>준비물 선택하기</b>'};
 // 물건 12개 = 원본 '기관 방문 시 준비물 챙기기' 그림(tools/gen_8_1b.py).
 const IT={
   snack:'과자',librarycard:'대출카드',stamp:'도장',money:'돈',phone:'스마트폰',slime:'슬라임',
@@ -86,7 +86,7 @@ function home(){
   clear();
   const say='기관 이용 시 준비물 선택하기. 기관에 갈 때 필요한 물건을 골라 가방에 담아 보세요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Pack your bag</span><h1 class="h1">기관에 갈 때<br><em>무엇을 챙겨야 할까요?</em></h1><p>기관 ${PL.length}곳에 가요. 필요한 물건을 골라 가방에 담아요.</p></section>
+  <section class="hero"><span class="eb">Pack your bag</span><h1 class="h1">무엇을<br><em>챙겨야 할까요?</em></h1><p>기관 ${PL.length}곳에 가요. 필요한 물건을 골라 가방에 담아요.</p></section>
   <div class="note"><i class="tp"></i><h3>오늘 갈 곳</h3><div style="display:grid;gap:10px">${PL.map(p=>instHtml(p).replace('class="inst"','class="inst" style="margin:0;box-shadow:none;border:1px solid var(--line);border-left:8px solid '+p.c+'"')).join('')}</div></div>
   <div class="acts"><button class="btn pri" data-act="start">시작하기</button><button class="btn sec" data-say="${say}">🔊 듣기</button></div>${DK.DKU}`,{
     start:()=>{cur=0;miss=[];play()}

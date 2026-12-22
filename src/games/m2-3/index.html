@@ -52,7 +52,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>약을 먹은 다음 생길 수 있는 증상 8가지를 하나씩 봐요.</li><li>겪어 본 적이 있으면 <b>“나도 이런 적 있어요”</b> 네모 칸을 눌러요.</li><li>마지막에 몸이 이상할 때 어떻게 하는지 알아봐요.</li><li><b>한 장에 모아 보기</b>에서 내가 고른 증상을 한눈에 볼 수 있어요.</li></ol><p>모아 보기 화면에서도 네모 칸을 눌러 고칠 수 있어요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'약',html:'약 먹고 <b>몸이 이상해요</b>'};
+const BRAND={mark:'약',html:'약 먹고 나타날 수 있는 <b>이상 증상 알아보기</b>'};
 // 증상 이름·설명 — 프로토타입(m2-3.html) 그대로. 사진은 원본 '중2_3이상증상'(tools/gen_m2_3.py)
 const CARDS=[
   {name:'어지러워요',img:'s-dizzy.jpg',feel:['머리가 빙빙 돌아요.','눈앞이 흐려 보여요.','걸을 때 쓰러질 것 같아요.']},
@@ -83,7 +83,7 @@ function home(){
   clear();
   const say='약을 먹었는데 몸이 이상해요. 약을 먹은 다음 생길 수 있는 증상 8가지를 알아보고, 내가 겪어 본 증상을 골라 보세요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">After taking medicine</span><h1 class="h1">약 먹고 나타날 수 있는<br><em>이상 증상 알아보기</em></h1><p>약을 먹은 다음 생길 수 있는 증상 8가지를 알아보고, 내가 겪어 본 증상을 골라 보세요.</p></section>
+  <section class="hero"><span class="eb">After taking medicine</span><h1 class="h1">약 먹고<br><em>몸이 이상해요.</em></h1><p>약을 먹은 다음 생길 수 있는 증상 8가지를 알아보고, 내가 겪어 본 증상을 골라 보세요.</p></section>
   <div class="photo tilt-l"><i class="tp"></i><span class="cp"><img src="${CARDS[0].img}" alt="어지러워하는 사람" style="object-position:50% 30%"></span><span class="ct">약을 먹은 다음 이런 적 있나요?<small>8가지 증상 · 겪어 본 증상에 ✓ 표시</small></span></div>
   <div class="acts"><button class="btn pri" data-act="start">하나씩 보기</button><button class="btn line" data-act="sheet">한 장에 모아 보기</button><button class="btn sec" data-say="${say}">🔊 듣기</button></div>${DK.DKU}`,{
     start:()=>card(0),sheet

@@ -72,7 +72,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 골라요!</h2><ol><li>위·아래 사진 2장 중에서 <b>더 마음에 드는 쪽</b>을 눌러요.</li><li>모두 12문제예요.</li><li>마지막에 나에게 어울리는 주거유형이 나와요.</li></ol><p>정답은 없어요. ↶ 버튼으로 이전 선택으로 돌아갈 수 있어요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'집',html:'살고 싶은 <b>집</b>'};
+const BRAND={mark:'집',html:'내가 살고 <b>싶은 집</b>'};
 // 주거 유형 4가지 · 12문항 — 프로토타입 「중6-2 주거이상형월드컵 4유형판.html」 그대로
 // short = 점수판에 쓰는 짧은 이름(프로토타입 점수판과 같음)
 const TYPES={
@@ -110,7 +110,7 @@ const quiet=()=>{DK.hush()};
 function home(){
   quiet();clearTimeout(timer);locked=false;
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Housing world cup</span><h1 class="h1">내가 살고 싶은 집<br><em>주거 이상형 월드컵</em></h1>
+  <section class="hero"><span class="eb">Housing world cup</span><h1 class="h1">더 마음에 드는 집을<br><em>골라요!</em></h1>
   <p>자립홈 · 공동생활가정 · 거주시설 · 독립생활<br>둘 중 더 마음에 드는 모습을 골라보세요.<br>모두 12문제예요.</p></section>
   <div class="types">${KEYS.map(k=>`<div class="ty"><i aria-hidden="true">${TYPES[k].emoji}</i><span><b>${TYPES[k].name}</b><small>${TYPES[k].desc}</small></span></div>`).join('')}</div>
   <div class="acts"><button class="btn pri" data-act="start">시작하기</button></div>${DK.DKU}`,{start});

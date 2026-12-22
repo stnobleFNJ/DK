@@ -90,10 +90,10 @@ const DK=(()=>{
 
   const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
   const LOGO='../common/dku-logo.png';
-  const DKU=`<footer class="dku"><img src="${LOGO}" alt="단국대학교"><small style="display:block;margin-top:6px;font-size:11px;color:#8a8178">읽어 주는 목소리는 인공지능(AI)으로 만들었어요.</small></footer>`;
+  const DKU=`<footer class="dku"><img class="ci" src="../common/ci-logo.png" alt="교육부 국립특수교육원 국가장애인평생교육진흥센터"><img src="${LOGO}" alt="단국대학교"><small style="display:block;margin-top:6px;font-size:11px;color:#8a8178">읽어 주는 목소리는 인공지능(AI)으로 만들었어요.</small></footer>`;
 
   /* 상단 바: 처음 화면에는 브랜드, 그 밖에는 ‹ 처음 버튼 (게이트에서 새 창으로 열리므로 목록 버튼은 두지 않는다) */
-  const hbar=(brand,back)=>`<header class="hbar">${back?'<button class="hb" data-act="home" aria-label="처음으로">‹ 처음</button>':`<span class="brand"><i class="bm">${esc(brand.mark)}</i>${brand.html}</span>`}<span class="hr"><button class="help" data-act="help" aria-label="게임 방법 보기">?</button></span></header>`;
+  const hbar=(brand,back)=>`<header class="hbar">${back?'<button class="hb" data-act="home" aria-label="처음으로">‹ 처음</button>':`<span class="brand"><i class="bm">${esc(brand.mark)}</i><span class="bt">${brand.html}</span></span>`}<span class="hr"><button class="help" data-act="help" aria-label="게임 방법 보기">?</button></span></header>`;
   const steps=(names,cur)=>`<div class="steps" aria-label="${cur+1}단계 ${esc(names[cur])}">${names.map((n,i)=>`${i?'<i></i>':''}<b class="${i<=cur?'d':''}">${i+1}</b>${esc(n)}`).join('')}</div>`;
   const seg=(total,done)=>`<div class="seg" aria-label="${done+1}번째, 모두 ${total}개">${Array.from({length:total},(_,i)=>`<i class="${i<done?'d':i===done?'c':''}"></i>`).join('')}</div>`;
   const sayBig=t=>`<p class="saybig"><span>“${esc(t)}”</span><button class="spk" data-say="${esc(t)}" aria-label="소리로 듣기">${SPK}</button></p>`;

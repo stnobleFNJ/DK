@@ -64,7 +64,7 @@ let ans={};
 function home(){
   const n=Object.keys(ans).length,intro='문진표 질병 확인하기. 건강검진 문진표에 나오는 병 8가지를 영상으로 알아보고, 의사에게 들은 적이 있는지 골라 봐요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Health questionnaire</span><h1 class="h1">문진표<br><em>질병 확인하기</em></h1><p>건강검진 문진표에 나오는 병 8가지를 영상으로 알아봐요. 보고 싶은 병을 눌러요.</p></section>
+  <section class="hero"><span class="eb">Health questionnaire</span><h1 class="h1">문진표에 나오는 병,<br><em>무엇이 있을까요?</em></h1><p>건강검진 문진표에 나오는 병 8가지를 영상으로 알아봐요. 보고 싶은 병을 눌러요.</p></section>
   <div class="dgrid">${D.map((d,i)=>`<button class="dc${ans[d.k]?' done':''}" data-act="pick" data-i="${i}">${ans[d.k]?`<span class="ck">✓ ${ans[d.k]}</span>`:''}<img src="img/${d.k}.jpg" alt=""><b>${d.n}</b><small>${d.d}</small></button>`).join('')}</div>
   <div class="acts">${n===D.length?'<button class="btn pri" data-act="res">📋 나의 문진표 보기</button>':`<button class="btn pri" data-act="next">${n?'다음 병 보기':'▶ 처음부터 보기'} (${n}/${D.length})</button>`}<button class="btn sec" data-say="${intro}">🔊 듣기</button></div>${DK.DKU}`,{
     pick:b=>show(+b.dataset.i),next:()=>show(Math.max(0,D.findIndex(d=>!ans[d.k]))),res:result

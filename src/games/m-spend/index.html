@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>나의 소비 습관 알아보기</title>
+<title>예산에 맞게 물건 사기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -100,7 +100,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>쓸 수 있는 돈 50,000원을 확인해요.</li><li>사고 싶은 물건을 [담기]로 장바구니에 담아요. 돈이 부족하면 담기지 않아요.</li><li>영수증을 보고, 산 물건이 어떤 소비인지 골라요.</li><li>어디에 돈을 많이 썼는지 결과를 살펴봐요.</li></ol><p>정답은 없어요. 내가 사고 싶은 물건을 골라요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'🛒',html:'나의 <b>소비 습관</b>'};
+const BRAND={mark:'🛒',html:'예산에 맞게 <b>물건 사기</b>'};
 const STEPS=['물건 고르기','영수증 분류','결과 확인'];
 // 화면 문구 = 「중6-2_개발요청(1129).hwp」. 물건·가격·소비 항목·설명 = 참고 웹앱(dreamy-duckanoo-0518cf.netlify.app) 그대로.
 // 물건 그림 = 요청 폴더 「중6-2_신규_게임 그림」(tools/gen_1130.py → img/p01~p10.jpg). 소비 항목 아이콘은 그림이 없어 웹앱처럼 이모지.
@@ -139,9 +139,9 @@ function toast(msg,good){const t=document.getElementById('toast');t.textContent=
 
 function home(){
   clear();cart={};answers={};
-  const intro='나의 소비 습관 알아보기. 쓸 수 있는 돈으로 사고 싶은 물건을 고르고, 어디에 돈을 썼는지 살펴봐요.';
+  const intro='예산에 맞게 물건 사기. 쓸 수 있는 돈으로 사고 싶은 물건을 고르고, 어디에 돈을 썼는지 살펴봐요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">My spending</span><h1 class="h1">나의<br><em>소비 습관 알아보기</em></h1><p>쓸 수 있는 돈 50,000원으로 사고 싶은 물건을 골라요. 영수증을 보고 어디에 돈을 썼는지 살펴봐요.</p></section>
+  <section class="hero"><span class="eb">My spending</span><h1 class="h1">나는 어디에 돈을 쓸까요?<br><em>영수증으로 알아봐요!</em></h1><p>쓸 수 있는 돈 50,000원으로 사고 싶은 물건을 골라요. 영수증을 보고 어디에 돈을 썼는지 살펴봐요.</p></section>
   ${DK.steps(STEPS,0)}
   <div class="goods" aria-hidden="true" style="grid-template-columns:repeat(5,1fr);gap:6px">${PRODUCTS.map(p=>`<div class="gd" style="padding:4px"><img src="${p.img}" alt=""></div>`).join('')}</div>
   <div class="acts"><button class="btn pri" data-act="start">🛒 쇼핑 시작하기</button><button class="btn sec" data-say="${intro}">🔊 듣기</button></div>${DK.DKU}`,{start:shop});

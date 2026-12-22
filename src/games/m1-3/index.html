@@ -102,7 +102,7 @@ function home(){
   clear();
   const say='지석 씨의 영화 약속. 지석 씨와 민호가 주고받는 메시지를 살펴보고, 지석 씨가 보낼 마지막 메시지를 골라 봐요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">A week of Jiseok</span><h1 class="h1">지석 씨의<br><em>영화 약속</em></h1>
+  <section class="hero"><span class="eb">A week of Jiseok</span><h1 class="h1">지석 씨의 영화 약속,<br><em>마지막 메시지를 골라 볼까요?</em></h1>
   <p>친구 민호가 지석 씨에게 영화를 보자고 했어요.<br>두 사람의 메시지를 한 장면씩 살펴보고, 지석 씨가 보낼 <b>마지막 메시지</b>를 골라 봐요.</p></section>
   ${phone([bubble(TALK[0])])}
   <div class="acts"><button class="btn pri" data-act="start">대화 시작하기</button><button class="btn sec" data-say="${say}">🔊 듣기</button></div>${DK.DKU}`,{start:()=>{shown=1;pick=-1;tried=[];talk()}});

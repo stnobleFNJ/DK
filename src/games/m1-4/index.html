@@ -73,7 +73,7 @@
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">이렇게 해요!</h2><ol><li>지석 씨의 이야기를 한 장면씩 봐요.</li><li>‘다음’을 누르면 다음 장면으로 가요. 🔊를 누르면 읽어 줘요.</li><li>중간에 나오는 질문에 답해 봐요.</li><li>마지막에 기억할 것 3가지를 함께 읽어요.</li></ol><p>틀려도 괜찮아요. 왜 그런지 함께 생각해 봐요.</p><button onclick="this.closest('dialog').close()">알겠어요</button></dialog>
 <script src="../common/game.js"></script>
 <script>
-const BRAND={mark:'요',html:'요금제 <b>고르기</b>'};
+const BRAND={mark:'요',html:'지석 씨의 <b>요금제 고르기</b>'};
 // 장면·말·정리 문구는 프로토타입(m-p13.html, quiet-pie-74c09d.netlify.app, 교재 13쪽 QR '함부로 서명하지 말아요') 그대로.
 // 프로토타입의 SVG 만화 그림은 가져오지 않고 이모지와 CSS 소품으로 다시 그렸다.
 const J={n:'지석 씨'},S={n:'직원',e:'💁'},M={n:'어머니',e:'👩'};
@@ -135,7 +135,7 @@ function home(){
   clear();
   const say='지석 씨의 요금제 고르기. 지석 씨는 휴대폰 요금제를 바꾸고 싶어요. 지석 씨의 이야기를 함께 봐요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">Help, then I decide</span><h1 class="h1">지석 씨의<br><em>요금제 고르기</em></h1><p>지석 씨는 휴대폰 요금제를 바꾸고 싶어요. 가게에서 어떤 일이 생길까요? 이야기를 한 장면씩 보고, 질문에 답해 보세요.</p></section>
+  <section class="hero"><span class="eb">Help, then I decide</span><h1 class="h1">지석 씨에게는<br><em>어떤 요금제가 좋을까요?</em></h1><p>지석 씨는 휴대폰 요금제를 바꾸고 싶어요. 가게에서 어떤 일이 생길까요? 이야기를 한 장면씩 보고, 질문에 답해 보세요.</p></section>
   <div class="cut"><div class="photo tilt-l"><span class="tp"></span><div class="scn store"><span class="place">📱 휴대폰 가게</span><div class="cast">${who(J,'🙂')}<span class="prop plans">${PLAN_A}${PLAN_B}</span></div></div><span class="ct">어떤 요금제가 좋을까?<small>도움을 받아도 내가 결정하기</small></span></div></div>
   <div class="acts"><button class="btn pri" data-act="start">이야기 보기</button><button class="btn sec" data-say="${say}">🔊 듣기</button></div>${DK.DKU}`,{start:()=>{score=0;go(0)}});
 }

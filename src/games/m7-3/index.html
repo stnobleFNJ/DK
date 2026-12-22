@@ -214,7 +214,7 @@ function home(){
   hush();
   const intro='옆집 아주머니 이야기. 친한 사람이 부탁해도 지켜야 하는 세 가지. 보고 싶은 이야기를 골라 보세요.';
   DK.mount(root,`${DK.hbar(BRAND)}
-  <section class="hero"><span class="eb">My neighbor's request</span><h1 class="h1">옆집 아주머니<br><em>이야기</em></h1>
+  <section class="hero"><span class="eb">My neighbor's request</span><h1 class="h1">친한 사람이 부탁해도<br><em>꼭 지켜야 할 것이 있어요!</em></h1>
   <p>친한 사람이 부탁해도 지켜야 하는 세 가지가 있어요.<br>이야기를 골라 20개 장면을 끝까지 보세요.</p></section>
   <div class="stories">${S.map((st,i)=>`<button class="photo story" data-act="story" data-i="${i}" aria-label="이야기 ${i+1}, ${st.key}${watched.has(i)?', 봤어요':''}"><i class="tp"></i>${watched.has(i)?'<span class="ck" aria-hidden="true">✓</span>':''}<span class="cp"><img src="${src(st,st.thumb-1)}" alt=""></span><span class="ct">${st.key}<small>이야기 ${i+1}</small></span></button>`).join('')}</div>
   <div class="note"><i class="tp"></i><h3>꼭 지켜요</h3>

@@ -16,9 +16,13 @@ const DK=(()=>{
     const BASE=new URL('../../voice/',(document.currentScript&&document.currentScript.src)||location.href).href;
     const m=location.pathname.match(/\/games\/([^/]+)\//);
     const synth=window.speechSynthesis||null,A=new Audio();
-    let have=null,tok=0,cur=null,timer=0;
+    let have=null,clova=new Set(),tok=0,cur=null,timer=0;
     A.preload='auto';
-    const ready=m?fetch(BASE+m[1]+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(a=>{have=new Set(a)}).catch(()=>{have=new Set()}):Promise.resolve(have=new Set());
+    /* 클로바더빙 음성(12/24): src/voice/c/<게임>.json 에 든 열쇠는 c/<열쇠>.mp3(받은 파일 그대로)를 먼저 쓴다.
+       클로바 파일이 약 5dB 커서 볼륨만 낮춘다(CLOVA_VOL). 목록이 없으면 지금처럼 a/ 만 쓴다 */
+    const CLOVA_VOL=.56;
+    const list_=f=>fetch(BASE+f,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+    const ready=m?Promise.all([list_(m[1]+'.json'),list_('c/'+m[1]+'.json')]).then(([a,c])=>{clova=new Set(c);have=new Set(a.concat(c))}):Promise.resolve(have=new Set());
 
     const clean=t=>String(t).replace(/<[^>]+>/g,' ').replace(/[“”"「」『』‘’'〈〉《》]/g,'').replace(/…/g,'.').replace(/\s*[·/]\s*/g,', ').replace(/[^가-힣ㄱ-ㅎㅏ-ㅣ0-9A-Za-z.,!?~%:()\-\s]/g,' ').replace(/([!?])[.]+/g,'$1').replace(/\.{2,}/g,'.').replace(/\s+([.,!?])/g,'$1').replace(/\s+/g,' ').trim();
     const split=t=>clean(t).replace(/([.!?])\s+/g,'$1\n').split('\n').map(x=>x.trim().replace(/[.,]+$/,'')).filter(x=>/[가-힣0-9A-Za-z]/.test(x));
@@ -29,7 +33,7 @@ const DK=(()=>{
       h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
       return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);
     }
-    const url=k=>BASE+'a/'+k+'.mp3';
+    const url=k=>BASE+(clova.has(k)?'c/':'a/')+k+'.mp3';
     const has=(text,role)=>!!have&&split(text).every(x=>have.has(key(x,role)));
 
     /* 기기 음성은 자연스러운 것부터: Edge Natural → Siri·향상된 음성 → Google → 유나 → 그 밖 → 옛 Windows 음성(Heami) */
@@ -54,7 +58,7 @@ const DK=(()=>{
       A.onended=end;A.onerror=bad;
       clearTimeout(timer);timer=setTimeout(bad,6000);   // 인터넷이 느려 소리가 안 나오면 기기 음성으로
       A.onplaying=()=>{if(failed||my!==tok)return;clearTimeout(timer);timer=setTimeout(end,((A.duration||20)/(o.fileRate||1))*1000+4000)};
-      A.src=url(key(x,o.role));A.defaultPlaybackRate=A.playbackRate=o.fileRate||1;
+      const k=key(x,o.role);A.volume=clova.has(k)?CLOVA_VOL:1;A.src=url(k);A.defaultPlaybackRate=A.playbackRate=o.fileRate||1;
       const p=A.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;bad()});
     }
     function speak(text,opt){
